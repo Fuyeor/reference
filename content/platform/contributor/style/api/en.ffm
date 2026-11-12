@@ -1,6 +1,6 @@
 # API and Database Style
 
-This section defines naming conventions for API fields and databases. Data naming follows three foundational principles: **word-first, singular, lowercase-first**.
+This article defines naming conventions for API fields and databases. Data naming follows three foundational principles: **word-first, singular, lowercase-first**.
 
 Names should express only information that cannot be conveyed by data structures, types, and context. Semantics already expressed by structure should not be redundantly encoded in identifiers.
 

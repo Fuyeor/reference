@@ -55,9 +55,10 @@
           },
           "navigation": [
             { "slug": "overview" },
-            { "slug": "api" },
             { "slug": "url" },
-            { "slug": "markdown" }
+            { "slug": "api" },
+            { "slug": "markdown" },
+            { "slug": "writing" }
           ]
         }
       ]

@@ -11,7 +11,7 @@ Below are the core CommonMark features that FFM does not support:
 ```chain
 **Setext Headings**
 
-In CommonMark, using underlines (e.g., `===` or `---`) to declare H1/H2 frequently causes accidental headings when a separator is not separated by two line breaks from the text above. Moreover, it only supports the first two heading levels. FFM uses ATX heading syntax (i.e., starting with `#`).
+In CommonMark, using underlines (e.g., `===` or `---`) to declare H1/H2 headings frequently causes accidental headings when a separator is not separated by two line breaks from the text above. Moreover, it only supports the first two heading levels. FFM uses hash-style heading syntax (i.e., headings that start with `#`).
 
 **HTML or HTML Entities**
 
@@ -48,9 +48,9 @@ This is because, in CJK (Chinese, Japanese, Korean) contexts, the tilde `~` is v
 
 To deliver a more intuitive typographic experience, FFM introduces the following inline syntaxes with stronger visual metaphors:
 
-| Input Syntax      | Rendered Effect | Visual Metaphor                              |
-| :---------------- | :-------------- | :------------------------------------------- |
-| `__Underline__`   | __Underline__   | Underscores evoke an underline beneath text. |
-| `--Strike--`      | --Strike--      | Dashes strike through the text, symbolizing strikethrough. |
+| Input Syntax | Rendered Effect | Visual Metaphor |
+| :--- | :--- | :--- |
+| `__Underline__` | __Underline__ | Underscores evoke an underline beneath text. |
+| `--Strike--` | --Strike-- | Dashes strike through the text, symbolizing strikethrough. |
 
 It also includes block syntaxes such as slide, quote, chain, accordion, and others.

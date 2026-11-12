@@ -1,36 +1,49 @@
 # Markdown Style
 
-This section defines formatting conventions for writing documents in Markdown.
+This document defines formatting conventions for writing documents in Markdown. For content style guidance, see [Document Writing Style](./writing).
 
-## General Rules
-
-### Headings
+## Headings
 
 - Headings start with `#`, with one blank line before and after.
 - Use only one level-one heading per file, placed at the beginning of the file as the document title.
 - Do not add punctuation at the end of headings.
 
-### Blank Lines
+## Blank Lines
 
-- Unless at the beginning or end of the document, leave one blank line before and after headings, fenced code blocks, lists, and tables.
-- Do not use multiple consecutive blank lines. One blank line is sufficient to separate block-level units.
-- Do not keep a trailing newline at the end of the file. FFM is a web-first format; even when editing locally, the end of the document should remain clean.
+- **Surrounding whitespace**: Unless at the beginning or end of a document, leave one blank line before and after headings, lists, tables, and fenced code blocks.
+- **Use only one blank line**: Do not use multiple consecutive blank lines. One blank line is sufficient to separate block-level units.
+- **Do not retain a trailing newline at the end of the file**: This ensures content remains identical in databases, network transmission, and any local system environment.
 
-### Lists
+## Line Wrapping
 
-- A list marker is followed by one space. For example: `- item`, whereas `-item` will not be recognized as a list.
-- List items at the same level use consistent indentation. Nested lists uniformly use 2-space indentation.
-- Unordered list markers remain consistent within the same document: use only `-` or only `*` throughout a document.
-- Ordered lists use incrementing numbers. The numbers in the source file do not affect rendering, but keeping them incrementing makes reading and diffs easier.
+Do not wrap lines for Git or Diff:
 
-### Fenced Code Blocks
+- Git serves content; content should not be made to accommodate how Git or Diff displays it.
+- Line wrapping depends on the editor, time, and editing environment. It is arbitrary and leads to inconsistent document style.
+- Soft line breaks do not take effect in all parsers; they may produce different rendering results under different parsers.
 
-- Leave one blank line before and after fenced code blocks.
-- It is recommended to specify a language identifier for fenced code blocks, such as `ts` or `bash` after the opening fence. The language identifier affects syntax highlighting and fallback behavior.
-- Fences at the same level within the same document use the same number of backticks; do not mix them.
-- Nothing inside a fenced code block is parsed; content is preserved literally. Prefer fenced code blocks when displaying raw Markdown or configuration.
+Markdown is content, not code; avoid writing content with a code mindset.
 
-### Avoid Overusing Code Blocks
+## Lists
+
+- **2-space indentation**: Keep indentation consistent for list items at the same level. Use 2 spaces for all nested lists.
+- Keep unordered list markers consistent within the same document: use only `-` or only `*` throughout.
+- Use incrementing numbers for ordered lists. Numbers in the source file do not affect rendering, but keeping them incrementing is recommended for readability.
+
+## Tables
+
+- **Keep it simple**: Tables are suitable for presenting structured data. If cell content contains long paragraphs, code blocks, or nested lists, consider using a list or ordinary prose instead.
+- **Separator row length**: Do not manually lengthen separator rows for visual alignment (for example, `| --- |` is sufficient; there is no need to write `| --------------- |`).
+  - **Rationale**: The length of separator rows in the source file does not affect rendering. Overly long separator rows cause a large number of meaningless changed lines in Git diffs, increasing review burden.
+- **Alignment**: Unless necessary, keep the default alignment (left-aligned).
+- **Empty cells**: If an item does not apply, use `-` or `N/A` to mark it explicitly, avoiding the impression of an omission caused by leaving it blank.
+
+## Fenced Code Blocks
+
+- **Specify a language identifier**: Fenced code blocks should specify a language identifier, such as `` ```ts `` or `` ```bash ``. The language identifier affects syntax highlighting and fallback behavior.
+- **Use the same number of backticks for fences at the same level**: Fences at the same level should use the same number of backticks; do not mix them.
+
+## Avoid Overusing Code Blocks
 
 Code blocks have the semantics of “preserving literals”; their contents are generally not processed (e.g., translation, traditional/simplified Chinese conversion, spell correction). Therefore, the following style is not recommended:
 
@@ -46,34 +59,29 @@ The same content should be written as regular prose or a list:
 
 Code blocks should only be used for text that “must remain identical across languages”, such as code, commands, configuration, paths, and identifiers. Avoid using them to lay out ordinary narrative content.
 
-### Links and Images
+## Links and Images
 
-- Do not use bare URLs. In documents, prefer `[text](URL)`.
-- Link text should be descriptive; avoid text such as “click here” or “link”. Link text should be able to explain the target content on its own.
-- For internal document links, prefer root paths or descendant paths, and do not use `../`:
-  - **Root path**: starts with `/`, e.g. `/ffm/overview`. A root path corresponds to the site URL and does not depend on the current document location.
-  - **Descendant path**: starts with `./`, e.g. `./thought/overview`. Suitable for subpages under the current directory.
-  - **Do not use `../`**: A document’s location in the repository may change, and may not exactly correspond to the site URL. With `../`, it may resolve locally but become a 404 in the actual URL.
-- Images should provide meaningful alt text. Use empty alt text only when the image is purely decorative and carries no information. Do not omit alt text for non-decorative images.
+- **Prefer descriptive links**: In documents, prefer `[text](URL)`. If a bare URL must be used, add a protocol prefix (such as `https://`) to ensure the renderer recognizes it correctly.
+- **Link text should be descriptive**: Avoid text such as “click here” or “link.” Link text should describe the target content on its own.
+- **Avoid parent-directory traversal**: Prefer root paths or descendant paths; do not use `../`:
+  - **Root paths**: Begin with `/`, for example `/ffm/overview`. Root paths correspond to the site URL and do not depend on the current document's location.
+  - **Descendant paths**: Begin with `./`, for example `./overview`. Suitable for subpages in the current directory.
+  - **Do not use `../`**: A document's location in the repository may change and may not correspond exactly to the site URL. A `../` link may resolve locally but become a 404 in the URL.
+- **Images should have meaningful alt text**: Use empty alt text only when an image is purely decorative and carries no information. Do not omit alt text for non-decorative images.
 
-### Line Wrapping
-
-Do not wrap lines for Git or diff:
-
-- Git serves content only; content should not be made to accommodate Git or diff display.
-- Line wrapping depends on the editor, time, and editing environment, and is arbitrary, leading to inconsistent document style.
-- Soft line breaks do not take effect in all parsers; they may produce different rendering results under different parsers.
-
-### Comments
+## Comments
 
 Do not use `<!-- -->` to hide comments. Documents should be finished products and should not contain notes visible only to the author. When notes are needed, add a separate file nearby or write them into reader-facing prose.
 
-### FFM-Specific Rules
+## FFM-Specific Rules
 
 If using [FFM (Fuyeor Flavored Markdown)](/ffm/overview) files (.ffm), follow FFM syntax rules:
 
-- Emphasis syntax uses `*italic*`, `**bold**`, `--strikethrough--`, `__underline__`.
-- Do not use inline HTML. FFM does not support HTML; express structure with FFM syntax units rather than tags such as `<div>` and `<br>`.
-- Do not use trailing spaces or backslashes to create hard line breaks. FFM’s line-break semantics rely on physical line breaks within paragraphs.
+- **Emphasis syntax**: Use `*italic*`, `**bold**`, `--strikethrough--`, and `__underline__`.
+- **Inline HTML is disabled**: FFM does not support HTML. Use FFM syntax units to express structure instead of tags such as `<div>` and `<br>`.
+- **Line-break semantics**: Do not use trailing spaces or backslashes to create hard line breaks. FFM's line-break semantics rely on physical line breaks within a paragraph.
+- **Headerless tables**: When a table is used only to present key-value pairs or attribute lists, omitting the header is recommended.
+  - **Syntax**: Use the separator row `| --- | --- |` directly as the first line, followed immediately by data rows.
+  - **Rationale**: This avoids meaningless headers and makes the layout more compact with higher information density.
 
-It is recommended to use the [Fuyeor Flavored Markdown VS Code extension](https://marketplace.visualstudio.com/items?itemName=Fuyeor.ffm) to automatically format FFM documents. The rules covered by the extension overlap with most of the formatting requirements on this page.
+The [FFM VS Code extension](https://marketplace.visualstudio.com/items?itemName=fuyeor.ffm) is recommended for automatically formatting FFM documents.

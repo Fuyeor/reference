@@ -1,6 +1,6 @@
 # General Development Principles
 
-This section defines the guiding principles for development. These principles govern code reviews, architectural decisions, and trade-offs among new proposals. Principles may conflict with one another and must be weighed according to the specific context.
+This article defines the guiding principles for development. These principles govern code reviews, architectural decisions, and trade-offs among new proposals. Principles may conflict with one another and must be weighed according to the specific context.
 
 ## Core Goals
 
