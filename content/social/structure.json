@@ -29,6 +29,14 @@
       },
       "navigation": [
         {
+          "slug": "deletion",
+          "title": {
+            "zh-hans": "账号删除",
+            "en": "Account Deletion"
+          },
+          "navigation": [{ "slug": "inactive" }]
+        },
+        {
           "slug": "connection",
           "title": {
             "zh-hans": "外部身份连接",
@@ -52,6 +60,14 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "security",
+      "title": {
+        "zh-hans": "账号安全",
+        "en": "Security"
+      },
+      "navigation": [{ "slug": "username" }, { "slug": "username/reserved" }]
     }
   ]
 }
