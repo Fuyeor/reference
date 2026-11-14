@@ -35,7 +35,7 @@ This decision improves compatibility, avoids tight coupling with browser engines
 
 Code blocks triggered by ≥4 leading spaces or a single tab are extremely prone to being accidentally activated in everyday writing.
 
-FFM uses only modern, clear, and semantically explicit fenced code blocks (i.e., ` ``` `) as the sole code block syntax.
+FFM uses only modern, clear, and semantically explicit backtick code blocks (i.e., ` ``` `) as the sole code block syntax.
 ```
 
 ## Differences from GFM

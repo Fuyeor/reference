@@ -4,8 +4,8 @@
     "en": "FFM Specification"
   },
   "description": {
-    "zh-hans": "Fuyeor Flavored Markdown (FFM) 语法排版规范与技术参考指南。",
-    "en": "Fuyeor Flavored Markdown (FFM) typography specifications and technical references."
+    "zh-hans": "FFM（Fuyeor Flavored Markdown）教程、语法排版规范与技术参考指南。",
+    "en": "FFM (Fuyeor Flavored Markdown) tutorials, typography specifications and technical references."
   },
   "navigation": [
     { "slug": "overview" },
@@ -53,7 +53,8 @@
             { "slug": "block" },
             { "slug": "layout" }
           ]
-        }
+        },
+        { "slug": "formatter" }
       ]
     }
   ]

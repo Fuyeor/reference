@@ -33,14 +33,13 @@ Markdown is content, not code; avoid writing content with a code mindset.
 ## Tables
 
 - **Keep it simple**: Tables are suitable for presenting structured data. If cell content contains long paragraphs, code blocks, or nested lists, consider using a list or ordinary prose instead.
-- **Separator row length**: Do not manually lengthen separator rows for visual alignment (for example, `| --- |` is sufficient; there is no need to write `| --------------- |`).
-  - **Rationale**: The length of separator rows in the source file does not affect rendering. Overly long separator rows cause a large number of meaningless changed lines in Git diffs, increasing review burden.
-- **Alignment**: Unless necessary, keep the default alignment (left-aligned).
+- **Separator row length**: Avoid lengthening separator rows for visual alignment (e.g., `| --- |` is sufficient; there is no need to write `| --------------- |`). Aligning separator rows introduces redundant characters and can produce meaningless changed lines in Git diffs.
+- **Alignment**: Unless necessary, keep the default alignment. The default alignment follows the document's reading direction (LTR/RTL) and provides the most natural reading experience.
 - **Empty cells**: If an item does not apply, use `-` or `N/A` to mark it explicitly, avoiding the impression of an omission caused by leaving it blank.
 
-## Fenced Code Blocks
+## Code Blocks
 
-- **Specify a language identifier**: Fenced code blocks should specify a language identifier, such as `` ```ts `` or `` ```bash ``. The language identifier affects syntax highlighting and fallback behavior.
+- **Specify a language identifier**: Specifying a language identifier is recommended, e.g., ` ```ts `, ` ```bash `. The language identifier affects syntax highlighting and fallback behavior.
 - **Use the same number of backticks for fences at the same level**: Fences at the same level should use the same number of backticks; do not mix them.
 
 ## Avoid Overusing Code Blocks

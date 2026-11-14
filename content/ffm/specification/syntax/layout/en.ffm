@@ -2,13 +2,13 @@
 
 ## Overview
 
-Layout blocks are block-level containers defined by FFM for representing specific layout structures. A layout block begins and ends with fence delimiters, and its interior is recursively parsed according to block-level syntax. Layout blocks may nest other block-level syntax, including other layout blocks.
+Layout blocks are block-level containers defined by FFM for representing specific layout structures. A layout block starts and ends with backticks as delimiters, and its contents are recursively parsed according to block-level syntax. Layout blocks can nest other block-level syntax, including other layout blocks.
 
-Layout block fences are recognized before ordinary fenced code blocks. Fences whose language identifier is `slide`, `chain`, or `accordion` are parsed as the corresponding layout block and do not output `<pre><code>`. Fences with other language identifiers are handled as fenced code blocks; see "Block-level · Fenced Code Blocks."
+Layout block fences are recognized before ordinary code blocks. Code blocks whose language identifiers are `slide`, `chain`, or `accordion` are parsed as the corresponding layout blocks and do not output `<pre><code>`.
 
-The HTML output of layout blocks anchors semantic classes. Implementations MAY add other classes or wrapper elements in addition to the semantic classes, but MUST NOT omit the core classes defined by the specification. Conformance tests compare core classes and semantic subtrees, ignoring additional classes and external wrapping.
+The HTML output of a layout block anchors to semantic classes. Implementations may add other classes or wrapper elements outside the semantic classes, but must not omit the core classes defined by the specification. Conformance tests compare the core classes and the semantic subtree, ignoring additional classes and external wrappers.
 
-When a layout block is not closed, it continues to the end of the document and falls back as a fenced code block.
+When a layout block is unclosed, it continues to the end of the document and falls back to a code block.
 
 ## slide
 
@@ -25,7 +25,7 @@ When a layout block is not closed, it continues to the end of the document and f
 
 **HTML Output**: MUST output `<div class="ffm-slide"><div class="slide-container">...</div></div>`. Each slide-item MUST output `<div class="slide-item">`, with recursively parsed results inside.
 
-**Fallback behavior**: When unsupported, falls back as a fenced code block and outputs `<pre><code class="language-slide">`.
+**Fallback behavior**: When unsupported, falls back as a code block and outputs `<pre><code class="language-slide">`.
 
 **Example** `layout-slide-basic`
 
@@ -74,7 +74,7 @@ Example content
 
 **HTML Output**: MUST output `<div class="ffm-chain">`. Each node MUST output `<div class="chain-item">`; pending nodes add `is-pending`, completed nodes add `is-completed`, and normal nodes add no status class. The interior of a node MUST contain `<div class="chain-marker">`, `<div class="chain-body">`, `<div class="chain-title">`, and `<div class="chain-content">`.
 
-**Fallback behavior**: When unsupported, falls back as a fenced code block and outputs `<pre><code class="language-chain">`.
+**Fallback behavior**: When unsupported, falls back as a code block and outputs `<pre><code class="language-chain">`.
 
 **Example** `layout-chain-basic`
 
@@ -148,7 +148,7 @@ Example content
 
 **HTML Output**: MUST output `<div class="ffm-accordion">`. Each node MUST output `<details>`, containing `<summary>` and `<div class="accordion-body">` internally. The `name` attribute is not anchored; whether to output it is decided by the implementation, and tests ignore this attribute.
 
-**Fallback behavior**: When unsupported, falls back as a fenced code block and outputs `<pre><code class="language-accordion">`.
+**Fallback behavior**: When unsupported, falls back as a code block and outputs `<pre><code class="language-accordion">`.
 
 **Example** `layout-accordion-basic`
 

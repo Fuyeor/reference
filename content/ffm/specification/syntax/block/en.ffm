@@ -6,19 +6,19 @@ Block-level parsing is performed before inline parsing. Block-level parsing iden
 
 Block-level syntax units are identified in the following order:
 
-1. Blockquote fence (` ```quote `)
-2. Fenced code block (`` ``` ``)
+1. Quote Block (` ```quote `)
+2. Code block (`` ``` ``)
 3. Block-level annotation (`#[`)
 4. Heading (`#`)
 5. Thematic break (`---`, `*`, `___`)
 6. Math block (`$$`)
 7. List (`-`, `*`, number followed by `.`)
-8. Blockquote (`>`)
+8. Quote Line (`>`)
 9. Table (`|`)
 10. Paragraph
 11. Blank line
 
-Fenced code blocks are identified first because their internal content is not parsed at all. Layout blocks (blockquotes, slides, chain-of-thought, collapsible accordion) are defined in the "Layout Blocks" section and are outside the scope of this section.
+Code blocks are identified first because their internal content is not parsed at all. Layout blocks (quote, slide, chain, accordion) are defined in the "[Layout Blocks](./layout)" section and are outside the scope of this section.
 
 ## Output and Wrapping
 
@@ -32,7 +32,7 @@ Text content inside a semantic subtree MUST be HTML entity escaped: `&` is outpu
 
 Block-level indentation is measured in spaces. When a tab (U+0009) appears in leading consecutive whitespace on a line, it is counted as 2 spaces. When tabs and spaces are mixed, they are first expanded to spaces, and then the indentation level is calculated.
 
-Tab expansion applies only to the calculation of block-level indentation. Tabs in inline content and inside fenced code blocks are preserved literally and are not expanded.
+Tab expansion applies only to the calculation of block-level indentation. Tabs in inline content and inside code blocks are preserved literally and are not expanded.
 
 ## Blank Lines
 
@@ -158,27 +158,27 @@ This is the second paragraph.
 <ol><li><p>First item</p><ul><li><p>Nested item</p></li></ul></li><li><p>Second item</p></li></ol>
 ```
 
-### Blockquotes
+### Quote Lines
 
 **Syntax**:
 
-- Starts with `>`, followed by an optional single space, followed by content.
-- Or uses a ` ```quote ` fence.
+- Prefix form (quote line): starts with `>`, followed by an optional space, then the content.
+- Block form (quote block): uses a ` ```quote ` fence.
 
-**Semantics**: A blockquote is a block-level container whose interior is recursively parsed according to block-level syntax. The `>` form and the `quote` fence form are completely equivalent.
+**Semantics**: A quote block is a block-level container whose contents are recursively parsed according to block-level syntax. The prefix form and the block form are completely equivalent.
 
 **Edge cases**:
 
 - `>content` and `> content` are equivalent.
-- `>` MAY be nested: `>> content` represents a blockquote inside a blockquote.
-- The closing delimiter of a `quote` fence is three or more backticks, with a count not less than the opening delimiter.
+- `>` can be nested: `>> content` represents a quote block inside a quote block.
+- The closing delimiter of a `quote` fence consists of three or more backticks, with a count no less than that of the opening delimiter.
 - An unclosed `quote` fence continues to the end of the document.
 
-**HTML Output**: MUST output `<blockquote>`, with recursively parsed results inside.
+**HTML output**: Must output `<blockquote>`, with the recursively parsed result inside.
 
-**Fallback behavior**: `>` does not fall back. When a `quote` fence is unsupported, it falls back as a fenced code block and outputs `<pre><code class="language-quote">`.
+**Fallback behavior**: The prefix form does not fall back. When a `quote` fence is unsupported, it falls back to a code block and outputs `<pre><code class="language-quote">`.
 
-**Example** `block-quote-angle`
+**Example** `block-quote-line`
 
 ```ffm
 > Arbitrary content
@@ -189,7 +189,7 @@ This is the second paragraph.
 <blockquote><p>Arbitrary content</p><ul><li><p>List item</p></li></ul></blockquote>
 ```
 
-**Example** `block-quote-fence`
+**Example** `block-quote-block`
 
 ````ffm
 ```quote
@@ -202,18 +202,18 @@ Arbitrary content
 <blockquote><p>Arbitrary content</p><ul><li><p>List item</p></li></ul></blockquote>
 ```
 
-## Fenced Code Blocks
+## Code Blocks
 
 **Syntax**: Starts with three or more backticks (`` ` ``), followed by an optional language identifier, and ends with the same number of backticks.
 
-**Semantics**: The content of a fenced code block is preserved literally and is not parsed as inline or block-level content.
+**Semantics**: The content of a code block is preserved literally and is not parsed as inline or block-level content.
 
 **Edge cases**:
 
 - The number of backticks in the closing fence MUST NOT be less than that in the opening fence.
 - The language identifier immediately follows the opening fence and contains no spaces.
-- An unclosed fenced code block continues to the end of the document.
-- Tabs inside a fenced code block are not expanded.
+- An unclosed code block continues to the end of the document.
+- Tabs inside a code block are not expanded.
 
 **Language identifiers**:
 
@@ -225,7 +225,7 @@ Arbitrary content
 
 **HTML Output**: MUST output `<pre><code>`. When a language identifier is present, `<code>` MUST carry `class="language-identifier"`. Content MUST be HTML entity escaped.
 
-**Example** `block-fenced-code-basic`
+**Example** `block-code-basic`
 
 ````ffm
 ```js
@@ -237,7 +237,7 @@ const a = 1;
 <pre><code class="language-js">const a = 1;</code></pre>
 ```
 
-**Example** `block-fenced-code-unclosed`
+**Example** `block-code-unclosed`
 
 ````ffm
 ```js
@@ -408,6 +408,6 @@ $$
 
 **HTML Output**: Supporting renderers output no element.
 
-**Fallback behavior**: Defined by the containing block-level container. When the container falls back as a fenced code block, the block-level annotation is output as-is as fence content and is not handled separately.
+**Fallback behavior**: Defined by the containing block-level container. When the container falls back as a code block, the block-level annotation is output as-is as fence content and is not handled separately.
 
 **Example**: No standalone example. The actual usage and fallback behavior of block-level annotations are shown in the container's entry.

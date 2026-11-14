@@ -69,7 +69,7 @@ Experimental syntax in this specification is part of FFM but has lower maturity;
 
 ## Integration Points
 
-FFM syntax provides integration points for external renderers. An integration point is itself an FFM syntax unit, such as a fenced code block or annotation syntax; the `integration` section only defines what a renderer MUST do when a language identifier or MEL key points to an external renderer, and how to fall back when unsupported.
+FFM syntax provides integration points for external renderers. An integration point is itself an FFM syntax unit, such as a code block or annotation syntax; the `integration` section only defines what a renderer MUST do when a language identifier or MEL key points to an external renderer, and how to fall back when unsupported.
 
 Integration points do not add new FFM syntax. Whether an external renderer is available is determined by the runtime. This specification does not guarantee that all runtimes support all integration points; it only requires that unsupported cases be output according to the specified fallback behavior.
 

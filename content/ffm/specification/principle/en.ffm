@@ -22,7 +22,7 @@ When existing syntax units can express new semantics through composition, prefer
 
 - chat uses annotation syntax to carry message headers rather than inventing new message markers.
 - Tables and headerless tables reuse the same `|` and `---` syntax; chain and accordion use the same structure.
-- Layout blocks use the delimiter form of fenced code blocks rather than inventing new symbols for each kind of layout block.
+- Layout blocks use the delimiter form of code blocks rather than inventing new symbols for each kind of layout block.
 
 ## Do Not Shift Costs
 
