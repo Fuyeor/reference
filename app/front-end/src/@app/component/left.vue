@@ -2,6 +2,7 @@
 <template>
   <LeftSidebar>
     <template #nav>
+      <!--
       <Foldable
         :foldable="layoutState.shouldShow"
         :modelValue="!layoutState.shouldShow"
@@ -10,7 +11,7 @@
       >
         <SidebarMenu :items="signedOutNavItems" />
       </Foldable>
-
+      -->
       <div id="left-sidebar-anchor"></div>
     </template>
   </LeftSidebar>

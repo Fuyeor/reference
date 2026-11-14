@@ -13,14 +13,14 @@ export function buildModuleDirectorySections(
   overviewTitle: string,
 ): ModuleDirectorySection[] {
   const overviewNodes = navigation.filter(
-    (node) => !node.navigation || node.navigation.length === 0,
+    (node) => node.navigation.length === 0,
   );
   const folderSections = navigation
-    .filter((node) => node.navigation && node.navigation.length > 0)
+    .filter((node) => node.navigation.length > 0)
     .map((node) => ({
       id: node.slug,
       title: node.title,
-      nodes: node.navigation ?? [],
+      nodes: node.navigation,
     }));
 
   return [

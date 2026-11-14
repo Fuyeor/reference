@@ -1,19 +1,24 @@
 <!-- @/document/component/not-found.vue -->
 <template>
   <HeaderBar />
+
   <StateDisplay
+    v-if="!available.length"
     type="not-found"
     :not-found-title="t('notFound.title')"
     :not-found-message="t('notFound.desc')"
     @action="router.push({ name: 'Home' })"
   />
 
-  <div v-if="localeLinks.length > 0" class="locale-missing">
-    <p>{{ t('doc.locale.unavailable') }}</p>
+  <div v-else class="locale-missing">
+    <h2>{{ t('doc.locale.unavailable') }}</h2>
+    <p>{{ t('doc.locale.unavailable.desc') }}</p>
     <nav :aria-label="t('doc.locale.available')">
-      <template v-for="(locale, index) in localeLinks" :key="locale.code">
-        <router-link :to="locale.path">{{ locale.name }}</router-link>
-        <span v-if="index < localeLinks.length - 1" aria-hidden="true">、</span>
+      <template v-for="(locale, index) in available" :key="locale.code">
+        <router-link class="link" :to="locale.path">{{
+          locale.name
+        }}</router-link>
+        <span v-if="index < available.length - 1" aria-hidden="true"> — </span>
       </template>
     </nav>
   </div>
@@ -34,7 +39,7 @@ const props = defineProps<{
 
 const router = useRouter();
 
-const localeLinks = computed(() =>
+const available = computed(() =>
   getAvailableLocale(props.availableLocales).map((locale) => ({
     code: locale,
     name: getLocaleName(locale),
@@ -45,27 +50,15 @@ const localeLinks = computed(() =>
 
 <style scoped>
 .locale-missing {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: 0 1.5rem 2rem;
-  text-align: center;
-  color: var(--text-secondary);
-}
+  max-width: 500px;
+  margin: 100px auto 0;
 
-.locale-missing p {
-  margin: 0 0 0.75rem;
-}
-
-.locale-missing nav {
-  display: inline-flex;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.locale-missing a {
-  color: var(--text-link);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  h2 {
+    border: none;
+    padding: 0;
+  }
+  p {
+    margin-bottom: 30px;
+  }
 }
 </style>

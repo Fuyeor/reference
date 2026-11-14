@@ -1,5 +1,7 @@
 <!-- @/document/index.vue -->
 <template>
+  <HeaderBar v-if="module" :title="module.title" />
+
   <StateDisplay
     v-if="!isRetrieved"
     :type="status"
@@ -8,19 +10,14 @@
     @action="router.push({ name: 'Home' })"
   />
 
-  <div v-else-if="moduleStructure" class="module-directory">
+  <div v-else-if="module" class="content-layout">
     <header class="module-header">
       <p class="module-eyebrow">{{ t('module.directory') }}</p>
-      <h1>{{ moduleStructure.title }}</h1>
-      <p class="module-description">{{ moduleStructure.description }}</p>
+      <h1>{{ module.title }}</h1>
+      <p class="module-description">{{ module.description }}</p>
     </header>
 
-    <MasonryGrid
-      :items="directorySections"
-      :column-width="180"
-      :gap="24"
-      :mobile-columns="1"
-    >
+    <MasonryGrid :items="directorySections" :mobile-columns="1">
       <template #default="{ item }">
         <section class="directory-section">
           <h2>{{ item.title }}</h2>
@@ -41,8 +38,8 @@
 
   <LeftAnchor>
     <DocNav
-      v-if="isRetrieved && moduleStructure"
-      :navigation="moduleStructure.navigation"
+      v-if="isRetrieved"
+      :navigation="module!.navigation"
       :locale="contentLocale"
       :module="currentModule"
       :active-path="null"
@@ -59,7 +56,7 @@ import { computed, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from '@fuyeor/vue-router';
 import { t } from '@fuyeor/vue-locale';
 import { useTitleStore } from '@fuyeor/commons';
-import { MasonryGrid, StateDisplay } from '@fuyeor/interactify';
+import { HeaderBar, MasonryGrid, StateDisplay } from '@fuyeor/interactify';
 import { useModuleStructure } from '@/document/composable/useDoc';
 import { getContentLocale } from '@app/config/locales';
 import { buildModuleDirectorySections } from '@/document/util/module-directory';
@@ -77,7 +74,7 @@ const basePath = computed(
 );
 
 const {
-  data: moduleStructure,
+  data: module,
   status,
   isRetrieved,
 } = useModuleStructure(
@@ -86,16 +83,16 @@ const {
 );
 
 const directorySections = computed(() =>
-  moduleStructure.value
+  module.value
     ? buildModuleDirectorySections(
-        moduleStructure.value.navigation,
+        module.value.navigation,
         t('module.overview'),
       )
     : [],
 );
 
 watch(
-  [moduleStructure, isRetrieved],
+  [module, isRetrieved],
   ([structure, retrieved]) => {
     if (retrieved && structure) titleStore.setDynamicSegment(structure.title);
   },
@@ -106,21 +103,13 @@ onUnmounted(() => titleStore.clearDynamicSegment());
 </script>
 
 <style>
-.module-directory {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 3rem 2rem 5rem;
-}
-
 .module-header {
-  max-width: 760px;
   margin-bottom: 2.5rem;
 
   h1 {
-    margin: 0.5rem 0 1rem;
+    margin: 1.6rem 0;
     color: var(--text-primary);
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    line-height: 1.15;
+    font-size: 2.4rem;
   }
 }
 

@@ -28,26 +28,42 @@ const props = defineProps<{
 </script>
 
 <style>
+.sidebar-tree,
+.foldable,
+.foldable-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .sidebar-tree {
-  padding: 10px 0;
-  margin: 10px;
+  margin: 6px 14px;
+
+  .foldable-toggle:not(:checked) ~ .foldable-content {
+    display: none;
+  }
+
+  .nav-item,
+  .foldable-header {
+    margin: 0;
+    padding: 8px 10px;
+  }
+
+  .foldable-header > p,
+  .nav-item {
+    font-size: 1.05rem;
+  }
 
   .foldable-header {
     img {
-      display: none;
-    }
-    p {
-      font-size: 1.1rem;
+      width: 1.5rem;
     }
   }
 
   .foldable-content {
-    padding-left: 16px;
-
-    .nav-item {
-      display: block;
-      padding: 8px 10px;
-    }
+    margin-left: 16px;
+    padding-left: 12px;
+    border-left: var(--border-default);
   }
 }
 </style>

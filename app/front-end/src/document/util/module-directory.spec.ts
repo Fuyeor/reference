@@ -6,16 +6,18 @@ describe('buildModuleDirectorySections', () => {
   it('keeps root pages in the fixed overview section', () => {
     const sections = buildModuleDirectorySections(
       [
-        { slug: 'overview', title: 'Chemistry API Overview' },
+        { slug: 'overview', title: 'Chemistry API Overview', navigation: [] },
         {
           slug: 'integration',
           title: 'Integration Guide',
           navigation: [
-            { slug: 'embed', title: 'Direct Embed' },
+            { slug: 'embed', title: 'Direct Embed', navigation: [] },
             {
               slug: 'javascript',
               title: 'JavaScript Integration',
-              navigation: [{ slug: 'native', title: 'Native JavaScript' }],
+              navigation: [
+                { slug: 'native', title: 'Native JavaScript', navigation: [] },
+              ],
             },
           ],
         },

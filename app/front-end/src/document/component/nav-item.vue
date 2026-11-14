@@ -1,16 +1,17 @@
 <!-- @/document/component/nav-item.vue -->
 <template>
   <!-- Case A: page like /overview -->
-  <router-link
-    v-if="!node.navigation || node.navigation.length === 0"
-    class="nav-item"
-    :to="fullPath"
-  >
+  <router-link v-if="!node.navigation.length" class="nav-item" :to="fullPath">
     {{ titleText }}
   </router-link>
 
   <!-- Case B: folder like /getting-started/ -->
-  <Foldable v-else :title="titleText" :model-value="isFolderActive">
+  <Foldable
+    v-else
+    :title="titleText"
+    :icon-url="getIconUrl('doc')"
+    :model-value="isFolderActive"
+  >
     <!-- recursively render its self -->
     <NavItem
       v-for="subNode in node.navigation"
@@ -26,6 +27,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { getIconUrl } from '@fuyeor/commons';
 import { Foldable } from '@fuyeor/interactify';
 import type { NavNode } from '@/document/type';
 
@@ -42,8 +44,7 @@ const fullPath = computed(() => `${props.basePath}/${props.node.slug}`);
 
 // Multilingual title string or object
 const titleText = computed(() => {
-  if (typeof props.node.title === 'string') return props.node.title;
-  return props.node.title[props.locale] || props.node.slug;
+  return props.node.title;
 });
 
 // Highlighting and expansion:

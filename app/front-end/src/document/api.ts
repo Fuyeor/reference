@@ -5,7 +5,6 @@ import type {
   ModuleIndexItem,
   ModuleStructure,
 } from '@/document/type';
-import { assertMarkdownContent } from '@/document/util/markdown-response';
 
 /** Fetches the localized module index for the home page. */
 export async function fetchModuleIndex(
@@ -22,10 +21,9 @@ export async function fetchContent(
   navigation: string,
   locale: string,
 ): Promise<string> {
-  const content = await apiClient.get<string>(
+  return await apiClient.get<string>(
     `/content/${book}/${navigation}/${locale}.ffm`,
   );
-  return assertMarkdownContent(content);
 }
 
 /** Fetches pre-generated page metadata with authors and Git commit time. */

@@ -6,7 +6,6 @@ import { parseModuleName } from './start-options.ts';
 try {
   buildContent(parseModuleName());
 } catch (error) {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error('\n❌ Content generation failed:', message);
+  console.error('\n❌ Content generation failed:', (error as Error).message);
   process.exit(1);
 }

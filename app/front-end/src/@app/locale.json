@@ -8,8 +8,12 @@
     "zh-hans": "可用语言"
   },
   "doc.locale.unavailable": {
-    "en": "This document exists, but is not available in the current language. Available:",
-    "zh-hans": "此文档存在，但没有当前语言版本。存在："
+    "en": "Language Unavailable",
+    "zh-hans": "没有当前语言"
+  },
+  "doc.locale.unavailable.desc": {
+    "en": "This document is available, but not in your current language. Available languages:",
+    "zh-hans": "此文档存在，但没有当前语言版本。下面是可用语言："
   },
   "doc.menu.copyMarkdown": {
     "en": "Copy Content",
@@ -54,10 +58,6 @@
   "module.all": {
     "en": "Explore all modules",
     "zh-hans": "浏览全部模块"
-  },
-  "module.directory": {
-    "en": "Documentation",
-    "zh-hans": "文档"
   },
   "module.empty": {
     "en": "No modules are available yet.",

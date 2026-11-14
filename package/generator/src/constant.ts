@@ -1,12 +1,10 @@
-// @fuyeor/reference-generator/src/paths.ts
+// @fuyeor/reference-generator/src/constant.ts
 import { resolve } from 'node:path';
 
-export const CONTENT_ROOT = resolve(import.meta.dirname, '../../../content');
-
-export const FRONTEND_DIST = resolve(
-  import.meta.dirname,
-  '../../../app/front-end/dist',
-);
+export const root = {
+  content: resolve(import.meta.dirname, '../../../content'),
+  frontend: resolve(import.meta.dirname, '../../../app/front-end/dist'),
+};
 
 export type {
   ModuleIndexItem,

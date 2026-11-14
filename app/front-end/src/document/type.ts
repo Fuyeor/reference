@@ -21,7 +21,7 @@ export interface ModuleStructure {
 export interface NavNode {
   slug: string;
   title: string;
-  navigation?: NavNode[];
+  navigation: NavNode[];
 }
 
 /**

@@ -5,10 +5,9 @@
     @change="handleLocaleChange"
   />
 
-  <div class="home-page">
+  <div class="home-layout">
     <section class="hero">
-      <p class="eyebrow">{{ t('intro.eyebrow') }}</p>
-      <h1 v-html="t('intro.title')"></h1>
+      <h1>{{ t('intro.title') }}</h1>
       <p>{{ t('intro.desc') }}</p>
 
       <SearchBar />
@@ -17,7 +16,7 @@
     <section class="module-section" aria-labelledby="module-section-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">{{ t('module.directory') }}</p>
+          <p class="eyebrow">DOCUMENTATION</p>
           <h2 id="module-section-title">{{ t('module.all') }}</h2>
         </div>
         <span v-if="moduleCards.length" class="module-count">
@@ -89,9 +88,7 @@ html:lang(ja) {
   padding: 20px 0 0 20px;
 }
 
-.home-page {
-  max-width: 1200px;
-  margin: 0 auto;
+.home-layout {
   padding: 0 2rem 5rem;
 }
 
@@ -148,6 +145,7 @@ html:lang(ja) {
     margin: 0.45rem 0 0;
     color: var(--text-primary);
     font-size: clamp(1.6rem, 3vw, 2.25rem);
+    border: none;
   }
 }
 
@@ -218,7 +216,7 @@ html:lang(ja) {
 }
 
 @media (width <= 768px) {
-  .home-page {
+  .home-layout {
     padding: 0 1rem 4rem;
   }
 

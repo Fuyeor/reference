@@ -1,9 +1,9 @@
 <!-- @/document/component/module-directory.vue -->
 <template>
-  <li v-if="hasChildren" class="directory-item directory-group">
+  <li v-if="node.navigation.length > 0" class="directory-item directory-group">
     <h4>{{ node.title }}</h4>
     <ul>
-      <ModuleDirectoryItem
+      <module-directory
         v-for="child in node.navigation"
         :key="child.slug"
         :node="child"
@@ -21,15 +21,12 @@
 import { computed } from 'vue';
 import type { NavNode } from '@/document/type';
 
-const props = defineProps<{
+const { node, basePath } = defineProps<{
   node: NavNode;
   basePath: string;
 }>();
 
-const hasChildren = computed(() =>
-  Boolean(props.node.navigation && props.node.navigation.length > 0),
-);
-const fullPath = computed(() => `${props.basePath}/${props.node.slug}`);
+const fullPath = computed(() => `${basePath}/${node.slug}`);
 </script>
 
 <style scoped>
@@ -50,22 +47,29 @@ const fullPath = computed(() => `${props.basePath}/${props.node.slug}`);
 }
 
 .directory-group {
-  margin-top: 0.8rem;
-
-  &:first-child {
-    margin-top: 0;
-  }
+  margin: 12px 0;
 
   h4 {
-    margin: 0 0 0.25rem;
+    margin: 1rem -0.1rem;
     color: var(--text-primary);
     font-size: 0.95rem;
     font-weight: 600;
   }
 
-  ul {
-    margin: 0;
-    padding: 0;
+  .directory-item {
+    position: relative;
+    padding-left: 14px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 6px;
+      height: 1px;
+      background: var(--text-secondary);
+      transform: translateY(-50%);
+    }
   }
 }
 </style>
