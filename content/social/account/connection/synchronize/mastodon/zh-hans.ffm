@@ -1,6 +1,6 @@
-# 连接到 Mastodon 平台
+# 如何连接 Mastodon 账号
 
-> 我们目前仅支持 **mastodon.social** 实例，其他实例暂不支持。
+> 我们目前仅支持 **mastodon.social** 实例，暂不支持其他实例。
 
 ## 1、创建 Mastodon 账号
 
@@ -13,7 +13,7 @@
 1. 登录你的 Mastodon 账号后，打开[应用程序创建页面](https://mastodon.social/settings/applications/new)。
 2. 在「应用名称」字段填写任意名称（建议填写 `Ф syncservice`）。
 3. 在权限设置中，至少启用 **write:statuses**（发布嘟文）。
-4. 提交后，返回 [应用程序列表页面](https://mastodon.social/settings/applications)。
+4. 提交后，返回[应用程序列表页面](https://mastodon.social/settings/applications)。
 5. 点击你刚创建的应用名称，复制「Your access token」。
 
 ## 3、在 Ф social 绑定

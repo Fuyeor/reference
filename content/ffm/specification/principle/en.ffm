@@ -4,17 +4,17 @@ This section defines the design principles of FFM. These principles are not regu
 
 These principles are pragmatic rules of thumb, not absolute dogma. This section is informative content; where it conflicts with normative provisions, the normative provisions take precedence. This section does not authorize any unlisted constructs.
 
-## Web-first
+## Web-First
 
-FFM is intended for Web transmission and presentation. When multiple syntax approaches can express the same semantics, prefer the approach with the simplest input, smallest transmission size, lowest parsing overhead, and direct support by browsers.
+FFM is designed for web transmission and presentation, and treats content as a plain-text stream without assuming an underlying local file system. When multiple syntax options can express the same semantics, FFM prefers the option that is simpler to input, smaller in transmission size, cheaper to parse, and directly renderable by browsers.
 
 **Examples**:
 
-- FFM documents are plain text and do not rely on binary packaging.
-- Prefer automatic link detection rather than requiring authors to write the full protocol.
+- Private addressing mechanisms of specific environments (such as `[[...]]` double-bracket links) are not built in as core syntax. Private addressing is handled by individual platforms as extension semantics.
+- `<...>` delimiters are not introduced. The natural form of copying and entering links on the modern web is a standard URL starting with a protocol (e.g., `https://...`). Requiring URLs to be wrapped in angle brackets `<>` is a historical residue of early plain-text email compromising with HTML.
 - Tabs are not recommended as an indentation method: in browsers, the Tab key usually triggers focus switching, making it difficult for authors to enter directly.
 
-## Composition-first
+## Composition-First
 
 When existing syntax units can express new semantics through composition, prefer composition and do not invent new delimiters or mini-languages. A new syntax unit SHOULD have a clear requirement that cannot be satisfied through composition.
 
@@ -43,19 +43,18 @@ Syntax SHOULD NOT cause most users to unintentionally produce unexpected renderi
 
 - Reject Setext headings: an underline accidentally becomes an H2.
 - Reject indented code blocks: accidental indentation triggers a code block.
-- Reject `__bold__` and `_italic_`: CJK does not use spaces for word segmentation, so ambiguity is severe.
 - Reject `~~` strikethrough: it conflicts with the use of the tilde in CJK.
 - Mixing horizontal rule characters is undefined behavior; no particular behavior is mandated.
 
 ## Do Not Make Assumptions for Authors
 
-Syntax SHOULD NOT assign stronger semantics to the author than the author expressed. For content the author did not express, the specification SHOULD NOT output a value with specific semantics to fill it in. If the author did not provide some information, the output SHOULD preserve the absence of that information rather than replacing it with a default value.
+Syntax should not, in order to cater to external specifications or compliance validation, arbitrarily repurpose values with specific semantics to stand in for content the author did not express. Information not provided by the author should remain missing. This principle does not restrict reasonable default behavior within a syntax unit.
 
 **Examples**:
 
-- When image alternative text is empty, omit the `alt` attribute rather than outputting `alt=""`. In HTML, `alt=""` means "decorative image," whereas the author not providing alternative text may simply mean they did not want to write it or did not know `alt` exists; it does not mean the image is decorative.
-- Empty table cells are not automatically filled with placeholders; they remain empty.
 - Empty link text is not automatically filled with the URL.
+- Empty table cells are not automatically filled with placeholders; they remain empty.
+- When image alternative text is empty, omit the `alt` attribute rather than outputting `alt=""`. In HTML, `alt=""` means "decorative image," whereas the author not providing alternative text may simply mean they did not want to write it or did not know `alt` exists; it does not mean the image is decorative.
 
 ## Separation of Specification and Implementation
 

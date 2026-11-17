@@ -1,56 +1,69 @@
-# FFM Differences from Other Markdown Flavors
+# Differences Between FFM and Other Markdown Flavors
 
-Markdown, as a lightweight markup language, has spawned many different variants (Flavored Markdown). The most widespread include CommonMark (Common Flavored Markdown) and GitHub Flavored Markdown (GFM), which extends CommonMark.
+Markdown, as a lightweight markup language, has given rise to many flavors. Examples include the widely implemented CommonMark and GitHub Flavored Markdown (GFM), which GitHub extended from CommonMark. FFM shares syntax with them, but its design trade-offs are different.
 
 ## Differences from CommonMark
 
-FFM and CommonMark are two Markdown specifications with overlapping syntax but fundamentally different design philosophies.
-
-Below are the core CommonMark features that FFM does not support:
+FFM and CommonMark are two Markdown specifications with overlapping syntax but different design philosophies. The following lists the core CommonMark syntax features that FFM does not support, along with the rationale for each trade-off.
 
 ```chain
 **Setext Headings**
 
-In CommonMark, using underlines (e.g., `===` or `---`) to declare H1/H2 headings frequently causes accidental headings when a separator is not separated by two line breaks from the text above. Moreover, it only supports the first two heading levels. FFM uses hash-style heading syntax (i.e., headings that start with `#`).
+CommonMark allows H1/H2 headings to be declared with a continuous underline (e.g., `===` or `---`). This syntax easily triggers headings accidentally in ordinary formatting, violating the principle of least surprise. FFM uses only hash heading syntax (i.e., lines beginning with `#`), so the heading level is explicitly indicated by the number of hashes.
 
-**HTML or HTML Entities**
+**HTML and HTML Entities**
 
-CommonMark allows HTML in documents, whereas FFM does not support any HTML rendering at all, including HTML entities.
+CommonMark allows HTML to be embedded in documents and supports HTML entity references. FFM does not support any HTML or entity rendering. This is intended to:
 
-This decision improves compatibility, avoids tight coupling with browser engines, entirely eliminates cross-site scripting (XSS) attacks, and guarantees absolute predictability of the document parser.
+- Improve cross-platform capability: avoid coupling to browser engines and ensure the predictability of document parsing engines.
+- Control shared ecosystem costs: supporting HTML means every implementation must carry HTML parsing and filtering logic; FFM does not pass this cost on to implementations that do not use HTML.
+- Reduce security risks: avoid HTML-induced cross-site scripting at the syntax level and reduce reliance on HTML filtering libraries such as DOMPurify.
 
-**Underscore-related Syntax**
+**Backslash or Trailing-Space Line Breaks**
 
-1. Underscore bold & italic (`__bold__` / `_italic_`):
+FFM does not support CommonMark's "trailing double-space line break" or "trailing backslash `\` line break" syntax. These forms rely on invisible characters or escape markers, which are easily lost or corrupted during editing, copying, and transmission. FFM relies only on newline characters to produce line breaks.
 
-- In the CommonMark specification, single/double underscores rely on word boundaries based on space-separated Western text.
-- In Chinese and Japanese scripts, which are written without spaces, this easily causes ambiguous boundary detection and unintended rendering failures.
+**Tight and Loose Lists**
 
-2. Underscore thematic break (`___`):
+CommonMark decides whether to produce a tight or loose list based on whether there are blank lines between list items; the same content can produce different structural output depending on blank-line placement. FFM always produces loose lists, so that an author's accidental blank line cannot change list semantics, making output more stable and predictable.
 
-- Horizontal rules already have `---` and `***`; a third variant offers little necessity.
-- The underscore rule often leaves more blank space above than below, making it easy to forget a preceding line break and accidentally trigger a rule.
+**Underscore-Related Syntax**
 
-**Indented Code Blocks & Tilde Fenced Code Blocks**
+1. Underscore bold and italic (`__bold__` / `_italic_`):
 
-Code blocks triggered by ≥4 leading spaces or a single tab are extremely prone to being accidentally activated in everyday writing.
+- In CommonMark, single/double underscores rely heavily on space-separated words as an important basis for boundary detection.
+- In Chinese, Japanese, and other texts that do not use spaces to separate words, underscore emphasis creates boundary-detection ambiguity, leading to unexpected rendering failures.
 
-FFM uses only modern, clear, and semantically explicit backtick code blocks (i.e., ` ``` `) as the sole code block syntax.
+2. Underscore horizontal rule (`___`):
+
+- Two horizontal-rule syntaxes, `---` and `***`, already exist; a third is of low necessity.
+- The underscore separator tends to have more spacing above than below, making it easy to accidentally forget the line break above it.
+
+**Indented Code Blocks**
+
+Indented code blocks triggered by ≥4 leading spaces or one tab are very easily triggered accidentally during everyday formatting, violating the principle of least surprise. FFM uses only modern, clear, semantically explicit backtick code blocks (` ``` `) as its sole code-block syntax.
+
+**Angle-Bracket Autolinks**
+
+CommonMark autolinks require authors to wrap URLs in angle brackets. Modern web input is mainly copy-and-paste, and FFM has autolinking that natively recognizes standard bare URLs with a protocol, without angle brackets. Angle brackets are therefore no longer a necessary marker for autolinks.
 ```
 
 ## Differences from GFM
 
-FFM supports GFM tables and task list syntax, but does **not** support GitHub-style strikethrough (`~~text~~`).
+The differences between FFM and GFM mainly concern strikethrough syntax and table extensions.
 
-This is because, in CJK (Chinese, Japanese, Korean) contexts, the tilde `~` is very frequently used to express an elongated tone or [an emotional buffer](https://en.wikipedia.org/wiki/Tilde#Chinese). The GFM strikethrough syntax easily conflicts with this habit, causing unintentional strikethrough rendering.
+```chain
+**GitHub-Style Strikethrough**
 
-## Extended Syntax
+GFM uses tildes for strikethrough. In CJK contexts, the tilde `~` is frequently used to lengthen tone or soften emotion (e.g., "好哒~~"), and GFM strikethrough syntax easily conflicts with this habit during parsing, causing unintended strikethrough rendering.
 
-To deliver a more intuitive typographic experience, FFM introduces the following inline syntaxes with stronger visual metaphors:
+FFM uses two hyphens for strikethrough, matching the visual metaphor of crossing out text.
 
-| Input Syntax | Rendered Effect | Visual Metaphor |
-| :--- | :--- | :--- |
-| `__Underline__` | __Underline__ | Underscores evoke an underline beneath text. |
-| `--Strike--` | --Strike-- | Dashes strike through the text, symbolizing strikethrough. |
+**Headerless Tables**
 
-It also includes block syntaxes such as slide, quote, chain, accordion, and others.
+GFM table syntax requires a header, making it unsuitable for key-value data and weakening the expressive power of tables. In FFM, key-value data can omit the header and start directly with the table delimiter, so tables can represent both two-dimensional tables and simple key-value collections.
+```
+
+## Differences from Other Markdown Variants
+
+Other common syntaxes, such as Emoji shortcodes, social mentions and hashtags, and highlighting, are application-layer plugin extensions of specific host environments rather than part of the Markdown core specification. The FFM core specification does not define these syntaxes; implementations may provide them as extensions when needed. Extensions are not part of FFM syntax and are not governed by this specification.
