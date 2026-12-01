@@ -1,7 +1,5 @@
 # Overview
 
-## Scope
-
 This specification defines the syntax set, parsing rules, rendering contract, and conformance requirements for Fuyeor Flavored Markdown (FFM). FFM is an independent language in the Markdown family; this specification does not use another Markdown specification as a base, nor does it indirectly define syntax by saying that it is consistent with another specification.
 
 This specification is intended for two kinds of readers: developers implementing FFM parsers or renderers, and users who need to confirm whether a given construct conforms to FFM syntax. Tutorial content is outside the scope of this specification.

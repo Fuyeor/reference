@@ -56,6 +56,13 @@
         },
         { "slug": "formatter" }
       ]
+    },
+    {
+      "slug": "laboratory",
+      "title": {
+        "zh-hans": "实验室",
+        "en": "Laboratory"
+      }
     }
   ]
 }

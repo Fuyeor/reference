@@ -18,7 +18,7 @@ Block-level syntax units are identified in the following order:
 10. Paragraph
 11. Blank line
 
-Code blocks are identified first because their internal content is not parsed at all. Layout blocks (quote, slide, chain, accordion) are defined in the "[Layout Blocks](./layout)" section and are outside the scope of this section.
+Code blocks are identified first because their internal content is not parsed at all. Layout blocks (quote, slide, chain, accordion) are defined in the "[Layout Blocks](./layout)" section and are outside the scope of this article.
 
 ## Output and Wrapping
 
@@ -404,7 +404,7 @@ $$
 - Block-level annotations MUST NOT span lines.
 - The semantics of a block-level annotation within a block-level container are defined by the container.
 - When a block-level annotation is not inside any block-level container, it is undefined behavior (UB).
-- The parsing rules inside block-level annotations are not defined in this section.
+- The parsing rules inside block-level annotations are not defined in this article.
 
 **HTML Output**: Supporting renderers output no element.
 

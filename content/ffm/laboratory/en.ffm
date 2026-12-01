@@ -1,0 +1,53 @@
+# Laboratory
+
+This document describes the positioning, functions, and export format of the FFM Laboratory, for the reference of implementers, proposal participants, and tool evaluators.
+
+## Positioning and Purpose
+
+The [FFM Laboratory](https://flavored.fuyeor.com/document) (also called Flavored App) is the testing and experimentation environment for FFM. It serves three purposes:
+
+- **Testing parsing behavior**: It includes a reference implementation of an FFM parser and supports viewing via AST, HTML, and rendered results, for comparison by parser or renderer implementers.
+- **Hands-on proposal testing environment**: It showcases syntax proposals from Stages 2–4, allowing users to actually enter input and observe parsing and rendering behavior, providing an operational basis for proposal discussions.
+- **Note-taking app reference implementation**: It provides document lists, search, import/export, and Trash in the form of a web app, and can be used for everyday FFM note management.
+
+The Laboratory uses IndexedDB to store documents and supports export as a structured archive.
+
+## Proposal Showcase
+
+The Laboratory displays FFM syntax proposals in Stage 2 (Draft), Stage 3 (Candidate), and Stage 4 (Finished). The proposal list is dynamic; refer to the [list page](https://flavored.fuyeor.com/proposal).
+
+Stage 2–3 syntax may change or be deprecated. Stage 4 syntax is frozen and included as official syntax in the FFM specification. Testing proposals in the Laboratory helps identify ambiguities and edge cases before the Stage 3 freeze, and provides intuitive feedback for actual use of the syntax.
+
+## Notes and Data
+
+The FFM Laboratory runs in a web-local-first manner. Documents are stored in the browser's IndexedDB; the app contains no third-party scripts or advertising code. The discoverability and exposure surface of document data are no greater than those of local files.
+
+The availability of IndexedDB may be affected by browser storage policies, such as incognito mode, site data clearing, or storage quota limits. Clearing browser data may cause local documents to be lost, so regular export backups are recommended.
+
+## Formatter
+
+The Laboratory provides a formatter option. This formatter conforms to the specification defined in the "[Formatter](/ffm/specification/formatter)" section of the FFM specification; the specific option set and default behavior in the Laboratory are subject to what is actually displayed in the app. Custom glossaries are stored in localStorage.
+
+## Export and Backup
+
+The Laboratory supports exporting a structured archive in gzip-compressed JSON format containing multiple documents. The filename format is `playground-<timestamp>.json.gz`. The top-level fields are as follows:
+
+| Field | Description |
+| --- | --- |
+| `version` | Archive format version |
+| `exported` | Export time, millisecond timestamp |
+| `app` | Fixed to `"ffm-playground"` |
+| `document` | Array of document objects; excludes documents in Trash |
+
+The fields of each document object in `document` are as follows:
+
+| Field | Description |
+| --- | --- |
+| `id` | Document identifier |
+| `title` | Document title |
+| `content` | Document body |
+| `created` | Creation time, millisecond timestamp |
+| `updated` | Update time, millisecond timestamp |
+| `pinned` | Optional. Pinned flag; absence of this field means not pinned |
+
+Documents in Trash are not included in the export archive. If you need to retain content that has been moved to Trash, restore it from Trash before exporting.

@@ -1,8 +1,8 @@
 # Design Principles
 
-This section defines the design principles of FFM. These principles are not regulations for specific syntax, but rather criteria that constrain FFM specification development and proposal review. When disputes arise in new proposals or specification revisions, the principles in this section serve as the basis for weighing tradeoffs. Principles may conflict with one another, and judgment must be made according to the specific situation.
+This article defines the design principles of FFM. These principles are not regulations for specific syntax, but rather criteria that constrain FFM specification development and proposal review. When disputes arise in new proposals or specification revisions, the principles in this article serve as the basis for weighing tradeoffs. Principles may conflict with one another, and judgment must be made according to the specific situation.
 
-These principles are pragmatic rules of thumb, not absolute dogma. This section is informative content; where it conflicts with normative provisions, the normative provisions take precedence. This section does not authorize any unlisted constructs.
+These principles are pragmatic rules of thumb, not absolute dogma. This article is informative content; where it conflicts with normative provisions, the normative provisions take precedence. This article does not authorize any unlisted constructs.
 
 ## Web-First
 

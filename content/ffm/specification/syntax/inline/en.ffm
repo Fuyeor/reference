@@ -119,7 +119,7 @@ Use `**literal**`
 **Edge cases**:
 
 - Annotations MUST NOT span lines. When not closed on the same line, they are treated as text.
-- The parsing rules inside annotations are not defined in this section. The language of annotation content will be specified separately once it stabilizes. Currently, only the boundary between `#[` and `]` is specified.
+- The parsing rules inside annotations are not defined in this article. The language of annotation content will be specified separately once it stabilizes. Currently, only the boundary between `#[` and `]` is specified.
 - When it occupies a line by itself (with only the beginning of the line, the end of the line, or whitespace before and after), it is a block-level annotation and is handled according to block-level syntax; otherwise, it is an inline annotation.
 
 **HTML Output**: No element is output.
