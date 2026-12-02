@@ -12,7 +12,7 @@
 
   <div v-else-if="module" class="content-layout">
     <header class="module-header">
-      <p class="module-eyebrow">{{ t('module.directory') }}</p>
+      <p class="module-eyebrow">DOCUMENTATION</p>
       <h1>{{ module.title }}</h1>
       <p class="module-description">{{ module.description }}</p>
     </header>
@@ -40,7 +40,7 @@
     <DocNav
       v-if="isRetrieved"
       :navigation="module!.navigation"
-      :locale="contentLocale"
+      :locale="currentLocale"
       :module="currentModule"
       :active-path="null"
     />
@@ -58,17 +58,14 @@ import { t } from '@fuyeor/vue-locale';
 import { useTitleStore } from '@fuyeor/commons';
 import { HeaderBar, MasonryGrid, StateDisplay } from '@fuyeor/interactify';
 import { useModuleStructure } from '@/document/composable/useDoc';
-import { getContentLocale } from '@app/config/locales';
 import { buildModuleDirectorySections } from '@/document/util/module-directory';
 
 const route = useRoute();
 const router = useRouter();
-
 const titleStore = useTitleStore();
 
-const currentLocale = computed(() => String(route.params.locale));
-const contentLocale = computed(() => getContentLocale(currentLocale.value));
-const currentModule = computed(() => String(route.params.module));
+const currentLocale = computed(() => route.params.locale);
+const currentModule = computed(() => route.params.module);
 const basePath = computed(
   () => `/${currentLocale.value}/${currentModule.value}`,
 );
@@ -79,7 +76,7 @@ const {
   isRetrieved,
 } = useModuleStructure(
   () => currentModule.value,
-  () => contentLocale.value,
+  () => currentLocale.value,
 );
 
 const directorySections = computed(() =>

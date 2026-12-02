@@ -1,7 +1,7 @@
 <!-- @/document/component/pagination.vue -->
 <template>
   <!-- Only renders when at least one navigation card is available -->
-  <div v-if="prev || next" class="fuyeor-prev-next-nav">
+  <div v-if="prev || next" class="pagination">
     <!-- Previous Page Card -->
     <div class="nav-card-wrapper left">
       <router-link v-if="prev" :to="prev.path" class="nav-card prev-card">
@@ -35,7 +35,7 @@ defineProps<{
 </script>
 
 <style scoped>
-.fuyeor-prev-next-nav {
+.pagination {
   display: flex;
   justify-content: space-between;
   gap: 1.5rem;
@@ -54,8 +54,8 @@ defineProps<{
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  padding: 1rem 1.25rem;
-  border: var(--border-subtle);
+  padding: 1.25rem 1.5rem;
+  background: var(--surface-raised-hover);
   border-radius: var(--radius-md);
   transition: all 0.2s ease-in-out;
 }
@@ -80,7 +80,7 @@ defineProps<{
 
 /* ≤ 1000px (mobile) */
 @media (width <= 768px) {
-  .fuyeor-prev-next-nav {
+  .pagination {
     flex-direction: column;
   }
 }

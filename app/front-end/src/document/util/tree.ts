@@ -10,24 +10,21 @@ export interface FlatPageNode {
  * Recursively flattens the navigation tree to collect all leaf pages
  */
 export function flattenNavNodes(
-  nodes: NavNode[],
+  node: NavNode[],
   parentPath = '',
   locale: string,
 ): FlatPageNode[] {
   let list: FlatPageNode[] = [];
-  for (const node of nodes) {
-    const currentPath = parentPath ? `${parentPath}/${node.slug}` : node.slug;
 
-    if (node.navigation && Array.isArray(node.navigation)) {
-      list = list.concat(flattenNavNodes(node.navigation, currentPath, locale));
+  for (const item of node) {
+    const currentPath = parentPath ? `${parentPath}/${item.slug}` : item.slug;
+
+    if (item.navigation.length > 0) {
+      list = list.concat(flattenNavNodes(item.navigation, currentPath, locale));
     } else {
-      const titleStr =
-        typeof node.title === 'string'
-          ? node.title
-          : node.title[locale] || node.slug;
-
-      list.push({ slugPath: currentPath, title: titleStr });
+      list.push({ slugPath: currentPath, title: item.title });
     }
   }
+
   return list;
 }

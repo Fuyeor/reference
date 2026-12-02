@@ -116,14 +116,14 @@ const router = useRouter();
 const titleState = useTitleStore();
 const tocItems = ref<TocItem[]>([]);
 
-const currentLocale = computed(() => String(route.params.locale));
+const currentLocale = computed(() => route.params.locale);
 const contentLocale = computed(() => getContentLocale(currentLocale.value));
-const currentModule = computed(() => String(route.params.module));
-const currentNavigation = computed(() => String(route.params.navigation));
+const currentModule = computed(() => route.params.module);
+const currentNavigation = computed(() => route.params.navigation);
 
 const structure = useModuleStructure(
   () => currentModule.value,
-  () => contentLocale.value,
+  () => currentLocale.value,
 );
 
 const {
@@ -255,7 +255,7 @@ const prevNextPages = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   border-top: var(--border-subtle);
   padding-top: 2rem;
 }

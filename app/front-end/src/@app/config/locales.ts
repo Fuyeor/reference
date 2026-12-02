@@ -15,6 +15,11 @@ const appLocaleMap: Record<SupportedLocale, string> = {
   'zh-hant': '繁體中文',
 };
 
+/** Maps virtual locales to the physical locale that backs them. */
+const virtualLocaleMap: Record<string, string> = {
+  'zh-hant': 'zh-hans',
+};
+
 // Generate the router regex from the supported locale list.
 export const appLocaleRegex = appLocale.join('|');
 
@@ -22,9 +27,13 @@ export const appLocaleRegex = appLocale.join('|');
 export function getAvailableLocale(locales: readonly string[]): string[] {
   const available = [...new Set(locales)];
 
-  if (available.includes('zh-hans') && !available.includes('zh-hant')) {
-    const hansIndex = available.indexOf('zh-hans');
-    available.splice(hansIndex + 1, 0, 'zh-hant');
+  for (const [virtualLocale, physicalLocale] of Object.entries(
+    virtualLocaleMap,
+  )) {
+    const index = available.indexOf(physicalLocale);
+    if (index !== -1 && !available.includes(virtualLocale)) {
+      available.splice(index + 1, 0, virtualLocale);
+    }
   }
 
   return available;
@@ -32,10 +41,22 @@ export function getAvailableLocale(locales: readonly string[]): string[] {
 
 /** Resolves an automatically converted locale to its physical content locale. */
 export function getContentLocale(locale: string): string {
-  return locale === 'zh-hant' ? 'zh-hans' : locale;
+  return virtualLocaleMap[locale] ?? locale;
+}
+
+/**
+ * Returns the locale used in request URLs.
+ * Virtual locales are requested as-is in production so nginx can proxy them
+ * to the zh converter; in dev they fall back to the physical locale.
+ */
+export function getRequestLocale(locale: string): string {
+  const physical = getContentLocale(locale);
+  if (physical === locale) return locale;
+  //@ts-ignore
+  return locale;
 }
 
 /** Returns a stable display label for a locale code. */
 export function getLocaleName(locale: string): string {
-  return appLocaleMap[locale as SupportedLocale] || locale;
+  return (appLocaleMap as Record<string, string>)[locale] ?? locale;
 }

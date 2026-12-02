@@ -19,14 +19,14 @@
           <p class="eyebrow">DOCUMENTATION</p>
           <h2 id="module-section-title">{{ t('module.all') }}</h2>
         </div>
-        <span v-if="moduleCards.length" class="module-count">
-          {{ moduleCards.length }}
+        <span v-if="moduleCard.length" class="module-count">
+          {{ moduleCard.length }}
         </span>
       </div>
 
-      <div v-if="moduleCards.length" class="module-grid">
+      <div v-if="moduleCard.length" class="module-grid">
         <router-link
-          v-for="module in moduleCards"
+          v-for="module in moduleCard"
           :key="module.module"
           class="module-card"
           :to="`/${currentLocale}/${module.module}`"
@@ -47,16 +47,16 @@ import { computed } from 'vue';
 import { useRoute, useRouter } from '@fuyeor/vue-router';
 import { t } from '@fuyeor/vue-locale';
 import { LocaleSwitcher, SearchBar } from '@fuyeor/interactify';
-import { getContentLocale, appLocale } from '@app/config/locales';
+import { appLocale } from '@app/config/locales';
 import { useModuleIndex } from '@/document/composable/useDoc';
 
 const route = useRoute();
 const router = useRouter();
 
 const currentLocale = computed(() => String(route.params.locale));
-const contentLocale = computed(() => getContentLocale(currentLocale.value));
-const { data: moduleIndex } = useModuleIndex(() => contentLocale.value);
-const moduleCards = computed(() => moduleIndex.value ?? []);
+const moduleCard = computed(() => moduleIndex.value ?? []);
+
+const { data: moduleIndex } = useModuleIndex(() => currentLocale.value);
 
 // 处理语言切换带来的路由变更
 const handleLocaleChange = (newLocale: string) => {

@@ -1,5 +1,6 @@
 // @/document/composable/useDoc.ts
 import { useQuery } from '@fuyeor/vue-query';
+import { getRequestLocale } from '@app/config/locales';
 import {
   fetchContent,
   fetchContentMeta,
@@ -33,8 +34,8 @@ export const docKey = {
 
 export function useModuleIndex(localeGetter: () => string) {
   return useQuery<ModuleIndexItem[]>({
-    queryKey: () => docKey.module(localeGetter()),
-    queryFn: () => fetchModuleIndex(localeGetter()),
+    queryKey: () => docKey.module(getRequestLocale(localeGetter())),
+    queryFn: () => fetchModuleIndex(getRequestLocale(localeGetter())),
     staleTime: 1000 * 60 * 30,
   });
 }
@@ -44,8 +45,10 @@ export function useModuleStructure(
   localeGetter: () => string,
 ) {
   return useQuery<ModuleStructure>({
-    queryKey: () => docKey.structure(moduleGetter(), localeGetter()),
-    queryFn: () => fetchStructure(moduleGetter(), localeGetter()),
+    queryKey: () =>
+      docKey.structure(moduleGetter(), getRequestLocale(localeGetter())),
+    queryFn: () =>
+      fetchStructure(moduleGetter(), getRequestLocale(localeGetter())),
     staleTime: 1000 * 60 * 30,
   });
 }
@@ -56,8 +59,8 @@ export function useDocMarkdown(
   locale: () => string,
 ) {
   return useQuery<string>({
-    queryKey: () => docKey.detail(book(), path(), locale()),
-    queryFn: () => fetchContent(book(), path(), locale()),
+    queryKey: () => docKey.detail(book(), path(), getRequestLocale(locale())),
+    queryFn: () => fetchContent(book(), path(), getRequestLocale(locale())),
     staleTime: 1000 * 60 * 5,
   });
 }
