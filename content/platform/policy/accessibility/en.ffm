@@ -1,0 +1,33 @@
+# Accessibility Statement
+
+**Effective date: January 1, 2026**
+
+Ф Platform is committed to making our platform equally and easily usable by all users, regardless of whether you experience visual, hearing, motor, or other disabilities. We are continuously working to improve accessibility support on our website so that it conforms to WCAG 2.1 (Web Content Accessibility Guidelines) Level AA.
+
+## Accessibility Features We Have Implemented
+
+- **Semantic HTML**: We use correct heading hierarchy (h1–h6), lists, buttons, and form labels so that screen readers can understand page structure.
+- **Sufficient color contrast**: Text-to-background contrast meets WCAG requirements, ensuring readability for low-vision users.
+- **Alternative text for images**: All functional images include alt descriptions (decorative images are marked with empty alt text).
+- **Adjustable text size**: You can zoom pages up to 200% without loss of content using browser zoom (Ctrl+Plus or Cmd+Plus).
+- **Dark mode support**: The platform offers a dark theme to further reduce visual fatigue.
+- **Focus visibility**: Keyboard focus indicators are clearly visible, helping keyboard users track their current position.
+
+## Areas We Are Improving
+
+- ARIA live announcement support for some dynamic content (such as real-time sync status notifications).
+- Full screen reader compatibility for more complex form interactions (such as third-party platform connection pages).
+- Accessibility controls for a very small number of third-party embedded content (we will try to choose accessible solutions).
+
+## How to Provide Feedback
+
+If you encounter any accessibility issues while using Ф Platform, or have suggestions for improvement, we would love to hear from you. Please contact us via:
+
+- Email support@fuyeor.com (please include “Accessibility Feedback” in the subject line).
+- Submit feedback on the platform settings page.
+
+We will respond as soon as possible and prioritize accessibility-related issues.
+
+## Third-Party Platform Connections
+
+When you connect external platforms such as Mastodon or Bluesky, some authorization flows redirect to third-party websites. The accessibility of these pages is the responsibility of the respective platforms, and we cannot directly control it. However, we will try to choose partners with better accessibility support.

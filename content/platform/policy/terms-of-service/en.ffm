@@ -1,0 +1,54 @@
+# Terms of Service
+
+**Effective Date: January 1, 2026**
+
+Welcome to the Ф Platform (hereinafter “we,” “us,” or “our”). These Terms of Service (hereinafter “these Terms”) constitute a legally binding agreement between you and the Ф Platform. Please read these Terms carefully. By using our services, you agree to be bound by these Terms.
+
+## 1. Services
+
+The Ф Platform provides content synchronization services across social media platforms and currently supports platforms such as Mastodon (mastodon.social) and Bluesky (bsky.social). We strive to provide you with stable and secure synchronization functionality, but we do not guarantee that the services will always be uninterrupted, delay-free, or error-free.
+
+## 2. Account Registration and Security
+
+- You must provide accurate and complete registration information and update it promptly.
+- You are solely responsible for maintaining the confidentiality of your account password and Access Token/App Password. You are fully responsible for all activities that occur under your account.
+- If you discover that your account has been stolen or used without authorization, please notify us immediately at support@fuyeor.com.
+
+## 3. User Conduct
+
+You agree that when using the Ф Platform, you will:
+
+- Not violate any applicable laws or regulations.
+- Not publish illegal, harmful, infringing, harassing, defamatory, or obscene content.
+- Not use the platform for spam, flooding, or any form of abuse.
+- Not reverse engineer, crack, scrape, or otherwise interfere with the normal operation of the platform.
+- Not use the platform for commercial purposes (such as bulk marketing) unless you have obtained our prior written authorization.
+
+We reserve the right to monitor and remove violating content or suspend/terminate violating accounts at any time without prior notice.
+
+## 4. Third-Party Platform Connections
+
+- The Mastodon, Bluesky, and other third-party platforms you connect through the Ф Platform are subject to the terms of service and privacy policies of the respective platforms.
+- You bear the risk of synchronization failures caused by changes in third-party platform policies, account bans, or API restrictions.
+- We only provide a technical bridge and are not responsible for the content, availability, or security of third-party platforms.
+
+## 5. Intellectual Property
+
+- All content, code, designs, trademarks, and other intellectual property rights in the Ф Platform are owned by us or the relevant rights holders.
+- We grant you a limited, non-exclusive, non-transferable license solely for personal, non-commercial access to and use of the services.
+- The intellectual property rights in the synchronized content you publish belong to you or the original rights holders, but you grant us the necessary rights to reproduce, transmit, and distribute such content to implement the synchronization functionality.
+
+## 6. Disclaimer
+
+- The services are provided “as is” without any warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.
+- We are not liable for service interruptions or data loss caused by force majeure, network failures, changes to third-party platforms, or similar causes.
+- To the maximum extent permitted by law, we are not liable for any indirect, incidental, special, or punitive damages.
+
+## 7. Changes to These Terms
+
+We may modify these Terms from time to time. For material changes, we will provide advance notice in a prominent location on the website or notify you through the contact information associated with your account. Your continued use of the services constitutes acceptance of the changed Terms.
+
+## 8. Termination
+
+- You may stop using the services and delete your account at any time.
+- We reserve the right to terminate or suspend the provision of services to you at any time, especially if you breach these Terms.

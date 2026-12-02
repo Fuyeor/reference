@@ -16,10 +16,10 @@
         "en": "Platform Policies"
       },
       "navigation": [
-        { "slug": "accessibility" },
-        { "slug": "cookie" },
         { "slug": "terms-of-service" },
         { "slug": "privacy-policy" },
+        { "slug": "cookie" },
+        { "slug": "accessibility" },
         { "slug": "no-phone-policy" }
       ]
     },

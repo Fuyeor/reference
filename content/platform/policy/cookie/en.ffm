@@ -1,0 +1,46 @@
+# Cookie Policy
+
+- **Effective date: January 1, 2026**
+- **Last updated: December 2, 2026**
+
+Ф Platform is committed to protecting your privacy. This policy explains how we use cookies and similar technologies on our website and related services, for what purposes, and how you can manage these settings.
+
+## What Are Cookies
+
+Cookies are small text files stored on your computer, phone, or other device when you visit a website. Websites use cookies to store and read identifiers and other information, in order to remember your preferences, maintain your login status, and ensure the normal operation of the service.
+
+## Cookies We Use
+
+We use only strictly necessary cookies. These cookies are essential for the basic functionality of the website and do not require user consent under applicable law.
+
+| Cookie Name | Provider | Purpose | Duration |
+| --- | --- | --- | --- |
+| `access_token` | Ф Platform | Stores login credentials and maintains login status | Up to 30 days |
+| `refresh_token` | Ф Platform | Refreshes `access_token` to extend the login period | Up to 90 days |
+| `session_payload` | Ф Platform | Identifies the current login session | Up to 90 days |
+| `cf_clearance` | Cloudflare | Clearance credential after passing a Cloudflare security challenge | 30 minutes to several hours |
+| `__cf_bm` | Cloudflare | Bot verification to prevent malicious requests | 30 minutes |
+| `__cfruid` | Cloudflare | Identifies the session and enforces rate limiting | Session |
+
+We do not use functional cookies, analytics cookies, advertising cookies, or cross-site tracking cookies. Some sites may use Cloudflare Insights for cookieless performance monitoring. This technology does not write to your device. For details, see our [Privacy Policy](./privacy-policy).
+
+## Cookies That Third-Party Platforms May Set
+
+When you choose to sign in with a Google, Microsoft, or GitHub account, you are redirected to the corresponding platform's authorization page. On that platform's domain, the platform may set its own cookies. These cookies are controlled by the respective platform and are subject to its privacy policy. Ф Platform cannot read or control them.
+
+## How We Use Cookies
+
+- To maintain your login status and session security;
+- To ensure the normal operation of the website's basic functionality and security protections.
+
+We do not use cookies for targeted advertising or cross-site behavioral tracking, and we do not sell your personal information.
+
+## How to Manage Cookies
+
+You can control or disable cookies through your browser settings. Most browsers accept cookies by default, but you can:
+
+- Block or delete cookies in your browser settings;
+- Set exceptions for specific websites;
+- Use your browser's private browsing mode.
+
+Please note that `access_token`, `refresh_token`, and `session_payload` are necessary to maintain your login. Disabling cookies entirely will prevent you from logging in or staying logged in.
