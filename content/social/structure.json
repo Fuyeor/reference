@@ -9,6 +9,19 @@
   },
   "navigation": [
     { "slug": "overview" },
+    { "slug": "formatting" },
+    {
+      "slug": "information",
+      "title": {
+        "zh-hans": "资料设置",
+        "en": "Profile"
+      },
+      "navigation": [
+        { "slug": "basic" },
+        { "slug": "identity" },
+        { "slug": "about" }
+      ]
+    },
     {
       "slug": "thought",
       "title": {
@@ -18,7 +31,8 @@
       "navigation": [
         { "slug": "overview" },
         { "slug": "visibility" },
-        { "slug": "anonymous" }
+        { "slug": "anonymity" },
+        { "slug": "relation" }
       ]
     },
     {
@@ -53,8 +67,8 @@
               },
               "navigation": [
                 { "slug": "bluesky" },
-                { "slug": "telegram" },
-                { "slug": "mastodon" }
+                { "slug": "mastodon" },
+                { "slug": "telegram" }
               ]
             }
           ]
