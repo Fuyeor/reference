@@ -1,0 +1,64 @@
+# Preview Scraping Bot
+
+When external links appear in content on Ф sites, the preview service scrapes the target page and extracts the title, description, and image for generating preview cards. This page describes the service's identifier, scraping behavior, metadata reading, caching, and content policy.
+
+The preview service is responsible only for scraping and extracting data. Whether a link is displayed, how the card is presented, and which visibility levels trigger scraping are determined by the caller.
+
+## User Agent
+
+The preview service uses the following User-Agent:
+
+```
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; Ф Preview Bot; +https://fuyeor.com) Chrome/143.0.0.0 Safari/537.36
+```
+
+Here `Ф` is a Cyrillic letter. Target sites can use this to identify requests from the preview service.
+
+Under high load, scraping requests may be sent through a proxy, and the proxy may use a different User-Agent. Therefore, the absence of the `Ф Preview Bot` identifier at the target site does not mean the preview service did not scrape it; the actual rendered result should be treated as authoritative.
+
+## Scraping Behavior
+
+- The preview service sends only GET requests and does not execute JavaScript.
+- It currently follows at most 3 HTTP header redirects. `meta` redirects and JavaScript redirects are not currently supported.
+- The preview service does not read robots.txt, so scraping cannot be blocked via robots.txt. Target sites may return a refusal response based on the User-Agent; after refusal, the caller does not generate a preview card.
+- Requests do not carry user identity information, and no Cookies or `Authorization` are sent.
+- Scraping is triggered when the link is first rendered, is completed once, and then enters the cache.
+
+## Metadata
+
+The preview service supports reading the following metadata:
+
+| Field | Description |
+| --- | --- |
+| <title> | Page title |
+| <description> | Page description |
+| <og:title> | Open Graph title |
+| <og:description> | Open Graph description |
+| <og:image> | Open Graph image |
+| <twitter:card> | Twitter Card summary |
+| <twitter:title> | Twitter Card title |
+| <twitter:description> | Twitter Card description |
+| <twitter:image> | Twitter Card image |
+
+For title and description, `<og:title>`, `<og:description>`, and `<og:image>` take priority; when missing, it falls back to `<twitter:title>`, `<twitter:description>`, and `<twitter:image>`. If the site does not support Open Graph, it reads `<title>` and `<description>`. The card effect is based on `<twitter:card>`. Other metadata, such as site name and locale, is not read.
+
+Card images are retrieved by a separate image proxy service and are not scraped directly by the preview service. Therefore, the User-Agent for image requests differs from that for page scraping requests.
+
+## Caching
+
+Scraping results are cached for 90 days by default; the actual duration is subject to the service's actual behavior. After adjustments to service scraping behavior (for example, adding fields or changing the number of redirects), the cache may be cleared.
+
+## Content Policy
+
+The preview service automatically identifies target sites based on a built-in domain list, URLs, and content keywords, and the identification rules may change between versions. The following policies are applied based on the identification result:
+
+- **Regular sites**: Read the title, description, and `<og:image>`.
+- **Adult content sites**: Read only the title and description; `<og:image>` is not scraped.
+- **Violent or gory content**: No preview card is generated.
+
+If a site is found to be misclassified by the rules, you can send the target URL to `support@fuyeor.com` to request re-evaluation and cache refresh; on-platform users can also provide feedback by mentioning the @Fu account.
+
+## Privacy and Data Use
+
+- **User privacy**: Scraping requests are initiated by Ф servers or proxies, so target sites cannot obtain the IP address of the content publisher.
+- **Data use**: Scraped metadata is used only for generating link preview cards in real time. The full page body is not stored, and the data is not used for search indexing or model training.

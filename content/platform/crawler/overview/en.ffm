@@ -1,0 +1,21 @@
+# Crawler Overview
+
+The Ф platform uses two types of dedicated automated scraping services, respectively for real-time link previews and search protocol indexing. Neither performs indiscriminate whole-web crawling or scanning.
+
+## Existing Crawlers
+
+| Name | Purpose | Trigger Method | robots.txt Policy |
+| --- | --- | --- | --- |
+| **[Preview Bot](./preview-bot)** | Extracts the title, summary, and cover image to generate preview cards when a user shares a link | **User-initiated** (on-demand single request with result caching) | **Not applicable** (this is an immediate access initiated on behalf of the user) |
+| **[Fetch Search Bot](/fetch/overview)** | Indexes structured content according to the [Search Patterns Protocol](/fetch/search-patterns-protocol/overview) | **Site-initiated authorization** (only scrapes specified paths in submitted lists) | **Not applicable** (based on an explicit opt-in authorization mechanism by site owners) |
+
+## Detailed Description
+
+### Link Preview Crawler
+
+- **How it works**: Only when a user actively enters an external link in content or messages does the server initiate a lightweight request to parse the basic metadata (Open Graph tags) of the public page. It does not save the webpage body.
+- **Anti-abuse and caching**: Identical links are cached for a period of time, so no high-frequency concurrent pressure is placed on the target server.
+
+### Search Index Crawler
+
+- **How it works**: It strictly follows the [Search Patterns Protocol](/fetch/search-patterns-protocol/overview). Only after the target site has configured a declaration file and actively provided a list (FON sitemap) does it fetch the resources in the list on demand.

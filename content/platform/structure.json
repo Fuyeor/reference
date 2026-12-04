@@ -62,6 +62,18 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "crawler",
+      "title": {
+        "zh-hans": "爬虫概述",
+        "en": "Crawlers"
+      },
+      "navigation": [
+        { "slug": "overview" },
+        { "slug": "preview-bot" },
+        { "slug": "preview-card" }
+      ]
     }
   ]
 }

@@ -1,0 +1,22 @@
+# Preview Cards
+
+This page describes the current behavior of preview cards across Ф sites. For scraping details, see [preview scraping](./preview-bot).
+
+## Triggering
+
+When content contains external links, preview scraping is triggered the first time a link is rendered, regardless of whether that rendering is a pre-publication preview or a post-publication display. Scraping is performed once, after which the cache is used.
+
+All visibility levels trigger scraping. The preview service is responsible only for extracting metadata and does not participate in access control; the final access scope of a card is governed entirely by the visibility settings of the content to which it belongs.
+
+## Display and Labeling
+
+Cards typically display a title, description, and image. If metadata is missing, the card falls back to the original link. Card images are retrieved by a separate image proxy and are not scraped directly by the preview service.
+
+For adult content sites, the system still generates preview cards normally, but by default hides cover images and marks the content category with a yellow label. This label serves only as a content notice and does not affect the card's normal display or visibility settings.
+
+## Cases in Which No Card Is Generated
+
+In the following cases, the system does not generate a preview card for the link and retains only the original link:
+
+- **High-risk sensitive content**: The target page contains disturbing content such as violence or gore.
+- **Target site restrictions**: The target site is unreachable, lacks Open Graph tags, an HTML `<title>` tag, or a `<description>` tag, or rejects the preview service's scraping request.

@@ -1,0 +1,64 @@
+# 预览抓取爬虫
+
+Ф 各站点的内容中遇到外部链接时，会由预览服务抓取目标页面，提取标题、描述和图片，用于生成预览卡片。本页说明该服务的标识、抓取方式、元数据读取、缓存和内容策略。
+
+预览服务只负责抓取和提取数据。链接是否展示、卡片如何呈现、哪些可见性会触发抓取，由调用方决定。
+
+## 用户代理
+
+预览服务使用以下 User-Agent：
+
+```
+Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; Ф Preview Bot; +https://fuyeor.com) Chrome/143.0.0.0 Safari/537.36
+```
+
+其中 `Ф` 是西里尔字母。目标站点可据此识别预览服务的请求。
+
+高负载时，抓取请求可能经由代理发出，代理可能使用不同的 User-Agent。因此，目标站点未看到 `Ф Preview Bot` 标识符并不表示预览服务未抓取，以实际渲染效果为准。
+
+## 抓取行为
+
+- 预览服务只发送 GET 请求，不执行 JavaScript。
+- 当前最多跟随 3 次 HTTP 头重定向。暂不支持 `meta` 重定向和 JavaScript 重定向。
+- 预览服务不读取 robots.txt，因此无法通过 robots.txt 阻止抓取。目标站点可基于 User-Agent 返回拒绝响应；拒绝后调用方不生成预览卡片。
+- 请求不携带用户身份信息，不发送 Cookie 或 `Authorization`。
+- 抓取在链接首次渲染时触发，一次性完成，随后进入缓存。
+
+## 元数据
+
+预览服务支持读取以下元数据：
+
+| 字段 | 说明 |
+| --- | --- |
+| <title> | 页面标题 |
+| <description> | 页面描述 |
+| <og:title> | Open Graph 标题 |
+| <og:description> | Open Graph 描述 |
+| <og:image> | Open Graph 图片 |
+| <twitter:card> | Twitter Card 摘要 |
+| <twitter:title> | Twitter Card 标题 |
+| <twitter:description> | Twitter Card 描述 |
+| <twitter:image> | Twitter Card 图片 |
+
+标题和描述优先 <og:title>、<og:description> 和 <og:image>，缺失时回退到 <twitter:title>、<twitter:description> 和 <twitter:image>。若站点不支持 Open Graph，则读取 <title> 和 <description>。卡片效果以 <twitter:card> 为准。其余元信息，例如站点名、语言区域，不读取。
+
+卡片图片由独立图片代理服务获取，不由预览服务直接抓取。因此图片请求的 User-Agent 与页面抓取请求不同。
+
+## 缓存
+
+抓取结果默认缓存 90 天，具体时间以服务实际行为为准。服务抓取行为（例如增加字段或调整重定向次数）调整后可能清除缓存。
+
+## 内容策略
+
+预览服务基于内置域名列表、URL 及内容关键词对目标站点进行自动识别，识别规则可能随版本调整。按识别结果采用以下策略：
+
+- **常规站点**：读取标题、描述及 <og:image>。
+- **成人内容站点**：仅读取标题和描述，不抓取 <og:image>。
+- **暴力或血腥内容**：不生成预览卡片。
+
+若发现站点被规则误判，可发送目标 URL 至 `support@fuyeor.com` 要求重新评估并刷新缓存；站内用户亦可通过提及 @Fu 账号反馈。
+
+## 隐私与数据用途
+
+- **用户隐私**：抓取请求均由 Ф 服务器或代理发起，目标站点无法获取内容发布者的 IP 地址。
+- **数据用途**：抓取到的元数据仅用于即时生成链接预览卡片，不会存储页面完整正文，也不会用于搜索索引或模型训练。
