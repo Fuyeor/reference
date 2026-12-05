@@ -18,7 +18,7 @@
 
 ## 撰写内容
 
-想法以正文为主体，不需要单独填写标题。支持纯文本及 [Markdown 语法](./formatting)，点击编辑器上方「眼睛图标」可查看渲染效果。
+想法以正文为主体，不需要单独填写标题。支持纯文本及 [Markdown 语法](/social/formatting)，点击编辑器上方「眼睛图标」可查看渲染效果。
 
 Ф 社交的撰写区不载入富文本编辑器，以保证页面极速加载。如果你需要所见即所得或更完整的 Markdown 编辑体验，可以前往 [Flavored App](https://flavored.fuyeor.com/document) 使用 Markdown 编辑器撰写，再把内容复制回 Ф 社交的撰写区。
 

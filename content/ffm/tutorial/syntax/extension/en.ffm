@@ -1,6 +1,6 @@
 # Advanced Rendering and Extensions
 
-The following are Markdown extension syntaxes generally supported by FFM. They are not original FFM inventions but universal industry standards; FFM natively integrates their rendering engines.
+To make documents more expressive, FFM supports embedding a number of language extensions. These are not FFM inventions but industry standards, and FFM provides native rendering support for them.
 
 ## Mathematical Formulas (LaTeX)
 
