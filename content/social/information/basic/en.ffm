@@ -1,0 +1,34 @@
+# Basic Profile
+
+Your basic profile presents your public image and serves as your core profile card on your homepage. It is for personal display only.
+
+To change your username, see [Change Username](/social/security/username). To choose an identity, see [Identity](./identity). To write a detailed, richly formatted introduction, see [About](./about).
+
+## Profile Image and Card
+
+- **Display name**: Required. The primary name shown on your profile, in post lists, and in interaction areas. Display names do not have to be unique.
+- **Avatar**: Shown on your profile, hover cards, in chats, and in comment sections. JPG, PNG, and WEBP formats are supported. Check the upload prompt for file size limits and cropping requirements. Make sure your content complies with the [Platform Guidelines](/platform/guideline/overview).
+- **Profile cover**: The banner background at the top of your profile, used to express your personal style. The same image formats as for avatars are supported. We recommend uploading a high-resolution image.
+- **Bio**: A short phrase that sums you up. Shown in the main profile information area. Up to 160 characters.
+
+## Tags and Signature Colors
+
+Tags concisely describe your interests, skills, fields, or identity. You can add up to 20 tags. Press `Enter` to add a tag.
+
+Tags support signature colors, so you can showcase your signature color or brand color at a glance. Include a 6-digit hexadecimal color code beginning with `#` anywhere in a tag (for example, `#aea4e4`), and a dot in that color will automatically appear before the tag when you save it. This feature supports only standard 6-digit hexadecimal colors.
+
+## Location and Birthday
+
+Share your city, region, or any other description of a place that suits you.
+
+- **Visibility**: To protect your privacy, only you can see your birth year. Other visitors to your profile can see only the month and day.
+- **Birthday spans two days**: When enabled, your birthday is shown across two consecutive days (for example, if you enter 10-01 and enable this option, it will be displayed as 10-01 to 10-02). This is useful for people born around midnight, living across time zones, or with multicultural backgrounds.
+- **Birthday indicator**: During your birthday period (based on the visitor’s local time), a birthday cake icon automatically lights up below your avatar on your profile and hover cards.
+- **Feature requirements**: The birthday field is optional. If a specific feature with age-related requirements depends on your birthday, follow the in-app prompts.
+
+## Social Links
+
+You can add up to 6 external URLs to showcase your personal website, portfolio, or profiles on other social platforms.
+
+- Only complete links beginning with `http://` or `https://` are supported.
+- Once saved, these appear as direct links on your profile, making it easy for others to explore your presence elsewhere online.

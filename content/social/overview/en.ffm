@@ -1,0 +1,36 @@
+# About Ф Social
+
+Ф Social (Ф is pronounced /fu/) is an open social media platform for a global audience. It supports long-form writing, full Markdown formatting, flexible privacy controls, and content syncing across devices, making it suitable for recording in-depth thoughts and everyday sharing.
+
+This help documentation introduces the features of Ф Social and how to use them.
+
+## Core Principles
+
+```slide
+### Designed for Full Expression
+
+Ideas are more than isolated posts. Threads, quotes, and timeline design let ideas unfold, invite responses, and connect with one another, helping you express your thoughts fully. After publishing, you can edit or delete a post and change its visibility or anonymity at any time. Authors stay in control.
+
+### Visibility Is Up to the Author
+
+You can choose the visibility of each thought individually. Whether you want to share something publicly or simply record your thoughts, you can choose the right audience. Visibility does not change the content itself; it only determines who can see it.
+
+---
+
+### Web and Plain Text First
+
+Ф Social uses Markdown text as the foundation for content. This has three benefits:
+
+- **Eco-friendly**: Plain text is compact, so it requires less data to transmit and store.
+- **Easy to archive long-term**: Plain text is not corrupted by changes to editors or platforms, so content can be preserved and migrated over the long term.
+- **Semantically clear**: Plain text works better with AI, search, and accessibility tools.
+
+In addition, Ф Social is a Web-first platform: whether you use a desktop or mobile browser, you get the full experience without installing a mobile app or relying on a phone number or app store. See the [No Phone Policy](/platform/policy/no-phone-policy).
+```
+
+## Using Ф Social
+
+- [Publish a Thought](./thought/overview)
+- [Thought Visibility](./thought/visibility)
+- [Anonymous Posting](./thought/anonymity)
+- [Account Connections](./account/connection/overview)

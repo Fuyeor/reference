@@ -1,0 +1,90 @@
+# Manage External Account Connections
+
+This page explains how to connect external accounts (third-party accounts) to sign in to Ф Social, register an account, or use as a form of multi-factor authentication, and how to manage connected external accounts.
+
+External accounts are connected for **identity**, not content synchronization. Syncing Ф Social content to third-party social platforms is done through “content sync accounts” and does not affect your login identity.
+
+## Supported External Accounts
+
+Currently supported: Google, GitHub, and Microsoft. The platforms actually available are those shown on the login and settings pages.
+
+## What You Can Do With External Accounts
+
+After connecting an external account, you can:
+
+- Sign in to Ф Social using that external account
+- Use that external account to register a new Ф Social account
+- Use the connected external account as one of your multi-factor authentication methods
+
+The methods available for multi-factor authentication are listed on the Security Settings page.
+
+## Register or Sign In With an External Account
+
+Select an external account on the login or registration page, then follow the prompts on the authorization page to authorize it.
+
+- If the external account is **not yet linked** to any Ф Social account, the system automatically creates a new Ф Social account and links the external account to it.
+- If the external account is **already linked** to a Ф Social account, you’ll be signed in to that account.
+
+If you already have a Ф Social account and want to link it to an external account, **sign in to your existing Ф Social account first**, then add the external account in settings. Signing in directly with an unlinked external account will create a new account.
+
+## Add an External Account to a Signed-In Account
+
+1. Sign in to the Ф Social account you want to add an external account to.
+2. Open “[Manage External Account Connections](https://www.fuyeor.com/option/account/connection/external)”.
+3. Select “Add Account” and follow the prompts to authorize it.
+4. After authorization, the external account will appear in the list of connected accounts.
+
+Identity verification may be required to link or unlink an account. Button labels may vary by version and language. Common labels currently include “Add Account” and “Unlink”; refer to the labels shown in the interface.
+
+## Linking Limits
+
+- You can link up to 3 external accounts to one Ф Social account.
+- You can link only one external account from each platform.
+- Each external account can currently be linked to only one Ф Social account; it cannot be linked to multiple Ф Social accounts at the same time.
+- After linking, Ф Social will receive the external account’s email address, profile picture, and display name; the information received depends on what is shown on the authorization page.
+- Changes to the external account’s email address do not affect an existing link.
+
+## Login Methods and Passwords
+
+A Ф Social account registered directly through an external account may not have a password set. Linking an external account to an existing Ф Social account does not affect its original login methods.
+
+If your account has no password and you sign in only through an external account, you must set a password in Account Security Settings before you can unlink the external account from within Ф Social.
+
+## Unlink an External Account
+
+On “[Manage External Account Connections](https://www.fuyeor.com/option/account/connection/external)”, select the account you want to unlink, then complete the verification steps as prompted.
+
+- After unlinking, you can no longer use that external account to sign in to this Ф Social account.
+- Unlinking does not delete your Ф Social account or any content you’ve published.
+- If your account has no password and is linked only to an external account, you cannot unlink it directly in Ф Social. You can revoke authorization on the third-party platform, but the next time you sign in with the same external account, you’ll still be taken to the same Ф Social account. To unlink the account within Ф Social, you must first set a password.
+
+## Security Notes
+
+- If your external account is compromised, someone else may be able to use it to sign in to your Ф Social account. Make sure you have reliable security protections enabled for your external account.
+- If you registered your Ф Social account through an external account and haven’t set a password, you may be unable to sign in to Ф Social if the external account is suspended. We recommend setting a password and keeping at least one other login method available.
+- Changing the email address on your external account does not affect the link, but make sure you can still sign in to the external account itself.
+- Identity verification may be required to link or unlink an account. Follow the prompts in the interface.
+
+## Frequently Asked Questions
+
+```chain
+**I signed in with an external account and ended up in a new account. What should I do?**
+
+That external account wasn’t previously linked to any Ф Social account, so the system automatically created a new account. If you already had a Ф Social account, sign out, sign in to your original account, and then add the external account under “Manage External Account Connections”.
+
+**Can I still sign in with an external account after unlinking it?**
+
+No. After unlinking, that external account is no longer a login method for this Ф Social account.
+
+**Will unlinking delete my content?**
+
+No. Unlinking only removes the login association; it does not delete your account or content.
+
+**Can I unlink an external account directly if my account has no password?**
+
+No. You must set a password before you can unlink the account within Ф Social. You can also revoke authorization on the third-party platform, but signing in again with that external account will still take you to the same Ф Social account.
+
+**Will the link stop working if the email address on my external account changes?**
+
+No. Changing the email address on your external account does not affect an existing link.
+```

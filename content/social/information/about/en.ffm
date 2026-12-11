@@ -1,0 +1,31 @@
+# Personal Bio
+
+A personal bio is a long-form section on your About page, primarily for introducing yourself in detail. It supports up to 2,000 characters and full Markdown syntax. The bio appears as a separate section on your About page and is displayed in full by default.
+
+## Set Up and Edit
+
+Write and edit your bio in [Profile Settings](https://www.fuyeor.com/option/information/about); its content must comply with the [Platform Guidelines](/platform/guideline/overview). Changes take effect immediately after you save. If you don't see them, refresh your homepage.
+
+## Length and Formatting
+
+Your bio supports the same [Markdown syntax](/social/formatting) as Thoughts:
+
+- Headings, emphasis, ordered and unordered lists, block quotes, and code blocks in multiple languages are all supported.
+- @usernames, #topics, link cards, and YouTube videos also render correctly. External links display a notice before opening.
+- Markdown image syntax is not rendered; HTML is displayed as plain text.
+
+Your bio can contain up to 2,000 characters, measured against the Markdown source text. Formatting markers and link URLs count toward the limit. For example, if you paste a 1,000-character link, you will have 1,000 characters remaining.
+
+## Visibility
+
+Your bio follows your homepage visibility settings and cannot be configured separately. Anyone who can see your homepage can also see your bio.
+
+## What to Include
+
+A bio is ideal for presenting stable core information about yourself that you want to display over the long term, such as:
+
+- **Background and expertise**: Personal experience, educational or professional background, and areas of expertise.
+- **Projects and achievements**: Projects in progress, research findings, or a portfolio index (you can use link cards and lists).
+- **Ways to connect**: Your personal website, accounts on other platforms, or public contact details for collaboration.
+
+For day-to-day updates and passing thoughts, we recommend publishing them as “Thoughts” so your bio stays clear and focused.

@@ -1,0 +1,18 @@
+# Account Connections
+
+“Account Connections” manages two types of connections between Ф and external accounts:
+
+- **External account connections**: Connect an external account (third-party account) to a Ф account for login, registration, or multi-factor authentication. This connects identities.
+- **Content sync accounts**: Sync Ф content to third-party social platforms. This connects content destinations and does not affect login identities.
+
+## External Account Connections
+
+Used to log in to Ф, register a new account, or as a multi-factor authentication method. See “[Manage External Account Connections](./external)”.
+
+## Content Sync Accounts
+
+Used to sync Ф content to platforms such as [Bluesky](./synchronize/bluesky), [Telegram](./synchronize/telegram), and [Mastodon](./synchronize/mastodon).
+
+## How They Differ
+
+External account connections change “how you log in to Ф”; content sync accounts change “where your posts appear.” They do not affect each other and can be used independently.

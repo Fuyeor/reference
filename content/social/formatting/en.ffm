@@ -1,0 +1,47 @@
+# Content Formatting
+
+Ф Social supports Markdown syntax. If no markup is used, content is displayed as plain text; once markup is added, it is rendered according to the rules below. Any place that supports rich text supports the same syntax.
+
+The “eye icon” above the editor provides a live preview. The preview shows exactly how the post will look after publishing.
+
+## Links, Hashtags, and Mentions
+
+- “@username” is recognized as a mention.
+- “#topic” is recognized as a hashtag.
+- YouTube links on their own line are rendered as video players.
+- Other links may be rendered as cards; if a site doesn't support cards, the link is displayed as-is.
+- A redirect notice is shown when you visit external links.
+
+## Common Syntax
+
+See the [FFM Tutorial](/ffm/tutorial/syntax/basic) for the full syntax reference. The table below is a quick reference for common syntax:
+
+| Format | Syntax | Result |
+| --- | --- | --- |
+| Italic | `*Text*` | *Text* |
+| Bold | `**Text**` | **Text** |
+| Underline | `__Text__` | __Text__ |
+| Strikethrough | `--Text--` | --Text-- |
+| Inline code | `` `Code` `` | `Code` |
+| Link | `[Text](https://example.com)` | [Text](https://example.com) |
+| Bulleted list | `- Item` | • Item |
+| Quote | `> Text` | ❝ Text |
+| Code block | Enclose in three backticks (` ``` `) | Monospaced code block |
+
+## Limitations and Notes
+
+- **HTML is not supported**: HTML tags are displayed as plain text.
+- **Image syntax is not supported**: To protect user privacy, Markdown image syntax for rendering external image links in the body is not supported; only uploaded images are supported.
+- **Character count is based on Markdown source text**: Characters in formatting markers and link URLs count toward the character limit.
+- **Formatting rules are consistent**: Posts, comments, and chats don't differ in which syntax is supported in different places.
+- **Link detection**: To avoid false positives, most new top-level domains (such as `.shop`, `.city`, and `.cloud`) aren't automatically recognized. If a link isn't recognized, add an explicit `http://` or `https://` prefix.
+- **Heading support**: Ф Social supports headings, but we don't recommend using them frequently in posts. Feeds prioritize body text, and headings are only slightly larger than body text. When a long post needs sections, use bold lines or quotes instead.
+
+## Syncing to Other Platforms
+
+When posts are synced to platforms such as Bluesky, Mastodon, and Telegram, Markdown is downgraded. Ф Social preserves the original formatting as much as possible:
+
+- Formatting is preserved when supported by the destination platform.
+- If the destination platform doesn't support italics or bold, those formats are removed entirely.
+- `•` appears before list items, and `❝` appears before quoted lines.
+- Inline code and code block contents are preserved, but the destination platform may not display them in code style.

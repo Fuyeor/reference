@@ -1,0 +1,78 @@
+# Standalone Posts, Threads, and Quotes
+
+Ф Social offers three ways to post: standalone posts, threads, and quotes. All three let you share ideas; they differ in how content is organized, how readers view it, and how visibility and anonymity work.
+
+## Standalone Posts
+
+A standalone post is the most direct option: each idea is a self-contained post, unconnected to other ideas and without quoting any of them. Visibility, anonymity, and comment permissions are set for that idea.
+
+Best for: a complete, concise thought that doesn't need context.
+
+## Threads
+
+A thread is a series of ideas connected into a continuous piece of content. A thread can only be created by one author. Others can comment on it, but they can't add branches to your thread.
+
+### Creating a Thread
+
+After publishing an idea, go to its detail page and click "Add branch" below it to publish the next post. Each subsequent post will follow the current idea.
+
+### Branch Structure
+
+Threads can branch. For example:
+
+```text
+A → B → C
+  → D → E → F
+```
+
+You can add a branch from any post to create a tree structure. Readers see the latest branch by default, but they can also follow other branches.
+
+### Visibility and Anonymity
+
+A thread's visibility and anonymity are determined by the **first idea**. Subsequent branches can't have their own visibility, anonymity, comment permissions, or translation permissions; aside from permissions, each post is identical to a standalone idea.
+
+### Editing and Deleting
+
+You can continue adding branches to a thread or delete a post from the middle, but you can't change the order of existing branches. Available actions depend on what the client displays.
+
+### Feeds and Search
+
+Feeds display the first idea in a thread. This limitation does not apply to search.
+
+## Quotes
+
+A quote references an existing idea and adds your own content to create a new idea. A quote is itself a regular idea, with its own visibility, anonymity, and comment permissions.
+
+### How to Quote
+
+Click ↩️ under any idea you can see, then select "Quote" to write your quote. You can quote more than just public ideas: any idea you can see can be quoted.
+
+### Visibility and Notifications
+
+A quote's visibility is independent of the idea it references. If a public quote references an idea visible only to followers, readers who don't follow the original author will see the message "May have been deleted or is not visible" where the quote appears. This is consistent with what they would see if they accessed the idea directly.
+
+The person being quoted will receive a quote notification. If you publish the quote anonymously, the notification will show only `Anonymous`.
+
+### Removing a Quote
+
+After publishing a quote, you can remove the quote relationship, turning it back into a regular idea.
+
+## How to Choose
+
+|  | Standalone Post | Thread | Quote |
+| --- | --- | --- | --- |
+| **Best for** | A complete standalone thought | Step-by-step content, long-form content, or content meant to be read in sequence | Commenting on or adding to another idea |
+| **Visibility** | Set individually | Determined by the first post for the whole thread | Set individually |
+| **Anonymity** | Set individually | Determined by the first post for the whole thread | Set individually |
+| **Feed display** | Regular idea | Shows the first post | Displayed as a card |
+| **Relationship to other ideas** | None | Branch structure by the same author | References an existing idea |
+
+A simple rule of thumb:
+
+- If the content isn't related to other ideas, choose a **standalone post**.
+- If you need to share content step by step, post updates over time, or explore branching discussions or different endings, choose a **thread**. Threads work well for tutorials, serialized long-form writing, and interactive content with multiple branches or endings.
+- If you want to comment on or rebut another idea in a separate post, choose a **quote**. A quote preserves the original idea so readers can see the context.
+
+## Syncing to Other Platforms
+
+Content syncing treats each idea as a standalone item. It doesn't preserve thread branches or quote references. When synced to external platforms, each idea is treated as regular content.

@@ -1,0 +1,65 @@
+# Reserved Usernames
+
+The username reservation feature allows Government, Enterprise, and Organization accounts to reserve multiple usernames in advance without registering a separate account for each name. When other users try to register or change their username to a reserved one, the page displays the corresponding reserving account and reason for reservation.
+
+This feature is primarily intended to centrally manage multiple brands or related names through a single account, reducing unnecessary account registrations.
+
+## Eligible Accounts
+
+The username reservation feature is available only to Government, Enterprise, and Organization accounts.
+
+## Adding Reserved Usernames
+
+Accounts with reservation permissions can add usernames to the reserved list by following these steps:
+
+1. Open [Username Reservation Settings](https://www.fuyeor.com/option/security/username/reserved).
+2. Click the “Add a New Username” button in the upper-right corner.
+3. Enter the username and reason for reservation. We recommend using English for the reason so more users can understand it.
+4. Click Save to activate the reservation immediately.
+
+The following restrictions apply when adding reserved usernames:
+
+- **Format requirements**: Reserved usernames must follow the same [username rules](/social/security/username) as Government, Enterprise, and Organization accounts: 1–20 characters long, containing only English letters `a-z`, `A-Z`, periods `.`, hyphens `-`, and underscores `_`, and are case-insensitive.
+- **Status requirements**: Only usernames that are currently available can be reserved. Names already in use by an account cannot be added to the reserved list.
+- **Reservation limit**: Each account can reserve up to 20 usernames. Automatically derived singular and plural forms do not count toward this limit.
+- **Registration restrictions**: Reserved usernames cannot be registered by any account, including the account that reserved them. To use a reserved username, you must first remove the corresponding reservation.
+
+## Automatic Singular and Plural Reservations
+
+When an English username is reserved, the system also locks its singular and plural forms. For example, reserving `apple` also reserves `apples`, and vice versa. Automatically derived forms do not count toward the reservation limit.
+
+## Editing or Removing Reservations
+
+You can edit the reason for a reserved username at any time, or remove a username from the reserved list if it is no longer needed:
+
+- **After a reservation is removed**: The username is released immediately, and the change cannot be undone. Other users can register or use it at any time. If someone else registers it first, you will need to contact them directly to discuss transferring it.
+- **After an account is deleted**: If the account that made the reservations is deleted, all usernames reserved under that account are automatically released.
+
+## After a Username Is Reserved
+
+When you register a new account or change your current username, the system normalizes the username you enter before checking it against the reserved list. If it matches a reserved username, you cannot use that name, but you can see the reserving account and the reason for the reservation on the page.
+
+The system does not currently provide an official appeal or application process for reserved usernames. You can try the following:
+
+- Click the reserving account’s information on the page to visit its profile and contact the account directly to discuss releasing the username.
+- Choose another username that is not reserved.
+
+## Frequently Asked Questions
+
+```chain
+**How many usernames can each account reserve?**
+
+Up to 20. Automatically derived singular and plural forms do not count toward the reservation limit.
+
+**Can the account that reserved a username register it?**
+
+No. Reserved usernames apply to all accounts. To use one, you must first remove the corresponding reservation.
+
+**How soon is a username released after its reservation is removed?**
+
+The username is released immediately, and the change cannot be undone. Other users can register or use it at any time. If someone else registers a released username, the system cannot help recover it.
+
+**What happens to the reserved list after an account is deleted?**
+
+If the account that made the reservations is deleted, all usernames reserved under that account are automatically released, and other users can register or use them as usual.
+```

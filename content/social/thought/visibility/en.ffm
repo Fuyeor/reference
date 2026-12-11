@@ -1,0 +1,52 @@
+# Thought Visibility
+
+Before publishing each thought, you can choose its visibility level to decide who can see it.
+
+## Visibility Levels
+
+There are 5 visibility levels. If none is set, the default is “Public.” Thoughts that aren’t “Public” won’t be indexed by search engines and can’t be viewed by logged-out users. __Threads inherit the visibility of the first thought__.
+
+```chain
+**🌐 Public**
+
+- **Best for**: Content you want anyone, search engines, and external visitors to see.
+- **Who can see it**: Public on the internet. Logged-out visitors, search engines, and external links can access it.
+- **Search and external access**: It may be indexed by search engines, and external visitors can open it directly.
+- **Quoting and sharing**: Sharing a link won’t bypass visibility settings; public content can be quoted and embedded as usual.
+
+**🛡️ Logged-in users only**
+
+- **Best for**: Content you want visible only on Ф Social, not indexed by search engines, and not viewable by logged-out visitors.
+- **Who can see it**: Only registered Ф Social users who are logged in.
+
+**🦋 Followers only**
+
+- **Best for**: Content you want only people who follow you to see.
+- **Who can see it**: Only accounts that follow you. Users who don’t follow you won’t see the thought in feeds, search results, notifications, quotes, or embeds.
+- **Quoting and sharing**: If a public thought quotes a followers-only thought, readers who don’t follow the original author will see the message “May have been deleted or is not visible” where the quote appears.
+
+**🤝 Friends only**
+
+- **Best for**: Content you want to share only with friends whose requests you’ve submitted and who have approved them.
+- **Who can see it**: Only friend accounts whose requests you’ve submitted and who have approved them can read it. Other users can’t view it.
+- **Access restrictions**: Readers without permission won’t see the content in feeds, search, notifications, quotes, or embeds.
+
+**🔒 Only me**
+
+- **Best for**: Thoughts you want to use as private notes, visible only to you.
+- **Who can see it**: Only the author can see it. Other users can’t see the content in feeds, search, notifications, quotes, or embeds.
+```
+
+## Change Visibility
+
+You can change the visibility of any thought at any time after publishing it. Once changed, future access is governed by the new level; content that has already been seen, saved, or screenshotted can’t be taken back.
+
+If you change a public thought to “Only me,” search engines treat the content as deleted. They may remove it from their index the next time they crawl it, but the old snippet may still appear until then.
+
+## Quotes, Notifications, Search, and Embeds
+
+Visibility settings apply to all ways of accessing content, including feeds, search results, notifications, quotes, and embeds. Sharing a link won’t bypass visibility restrictions. Access through the API or other third-party clients is subject to the same visibility restrictions.
+
+## Anonymous Posting
+
+Anonymous posting changes only how your identity is displayed; it doesn’t change the visibility of the thought itself. You can choose a visibility level first, then decide whether to post anonymously. See “[Anonymous Posting](./anonymity)”.

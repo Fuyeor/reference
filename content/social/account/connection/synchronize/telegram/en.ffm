@@ -1,0 +1,31 @@
+# How to Connect a Telegram Account
+
+## 1. Open BotFather
+
+Open the Telegram [web version](https://web.telegram.org) or app, search for [BotFather](https://t.me/BotFather), and open it.
+
+## 2. Create a New Bot
+
+In the BotFather chat, reply with `/newbot`.
+
+## 3. Provide Your Bot's Information
+
+Follow the prompts to enter the bot's name and username (the username must end in "bot").
+
+## 4. Complete Setup
+
+Once the bot has been created, BotFather will reply:
+
+> Done! Congratulations on your new bot. You will find it at `t.me/your_username`. You can now add a description, about section and profile picture for your bot, see /help for a list of commands. By the way, when you've finished creating your cool bot, ping our Bot Support if you want a better username for it. Just make sure the bot is fully operational before you do this. Use this token to access the HTTP API: [your token] Keep your token secure and store it safely, it can be used by anyone to control your bot.
+
+Keep the generated **Token** safe. You will need it to access the HTTP API. Do not share it in public channels.
+
+## 5. Add the Bot to a Channel
+
+Open the channel settings, select “Administrators,” then search for the bot username you entered in step 3 and add the bot to the channel.
+
+## 6. Configure the Connection
+
+Go to [Sync Account Settings](https://www.fuyeor.com/option/account/connection/synchronize), select the Telegram connection option, and enter the bot's token and the channel's username to complete the connection setup.
+
+> Note: Do not enter the bot's username—the username that ends in bot.

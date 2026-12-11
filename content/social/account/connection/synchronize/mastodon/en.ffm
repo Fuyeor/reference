@@ -1,0 +1,33 @@
+# How to Connect a Mastodon Account
+
+> Currently, only the `mastodon.social` instance is supported. Other instances are not supported yet.
+
+## 1. Create a Mastodon Account
+
+Visit [Mastodon](https://mastodon.social), click the “Sign up” button, and follow the on-screen instructions to create your account.
+
+If you already have an account, start with the following steps:
+
+## 2. Create an Application and Get an Access Token
+
+1. After logging in to your Mastodon account, open the [application creation page](https://mastodon.social/settings/applications/new).
+2. Enter any name in the “Application name” field (we recommend `Ф syncservice`).
+3. In the permissions settings, enable at least **write:statuses** (publish posts).
+4. After submitting, return to the [applications list page](https://mastodon.social/settings/applications).
+5. Click the name of the application you just created and copy “Your access token”.
+
+## 3. Link Your Account in Ф Social
+
+Visit [account synchronization settings](https://www.fuyeor.com/option/account/connection/synchronize), select the Mastodon connection option, paste the Access Token you copied in the previous step, and save.
+
+Once the account is successfully linked, you can use the related synchronization features. If you encounter any issues, check that the Token is correct and that it has sufficient permissions.
+
+## 4. Optional: Enable the “Bot” Label on Mastodon
+
+Open [Edit profile](https://mastodon.social/settings/profile) > Other, and select:
+
+> **This is a bot account**
+>
+> Most actions from this account are automated and may not be monitored by anyone
+
+This step helps provide greater transparency.

@@ -1,0 +1,49 @@
+# Publish a Thought
+
+Thoughts (also called ideas) are a core way to post on Ф Social. You can set the visibility of each thought individually and choose whether to post it anonymously.
+
+## Where to Post
+
+- Desktop: The “Publish” button in the left sidebar
+- Mobile: The purple “+” button in the bottom navigation bar
+
+## Publishing Process
+
+1. **Write your content**: Write the body of your thought in the editor.
+2. **Choose visibility**: Set its visibility to ensure the content is visible only to your intended audience.
+3. **Choose whether to post anonymously**: Turn on anonymous posting if you want to hide your identity.
+4. **Publish**: Confirm to publish the thought.
+
+Visibility is set for each individual thought. The visibility of all content in a thread is determined by the permissions of the first thought.
+
+## Write Your Content
+
+Thoughts consist of a body and do not require a separate title. Plain text and [Markdown syntax](/social/formatting) are supported. Click the “eye icon” above the editor to preview the rendered result.
+
+Ф Social does not load a rich-text editor in the writing area, ensuring pages load as quickly as possible. If you need a WYSIWYG or more comprehensive Markdown editing experience, you can use the Markdown editor in [Flavored App](https://flavored.fuyeor.com/document) to write your content, then copy it back into the Ф Social writing area.
+
+## Choose Visibility
+
+You can set a visibility level for each thought:
+
+- **Public**: Open to the internet; accessible to search engines, AI crawlers, and visitors.
+- **Site members**: Readable only by Ф Social users who are registered and logged in.
+- **Followers**: Visible only to accounts that follow you.
+- **Friends**: Visible only to accounts you have accepted as friends.
+- **Only me**: Visible only to the person who published it.
+
+If you don’t set a visibility level, it defaults to public. For details about each level, see “[Choosing Thought Visibility](./visibility).”
+
+## Post Anonymously
+
+Anonymous posting hides the identity of the person who published a thought without changing its visibility level. When enabled, the post page does not display the person’s real avatar or domain badge; instead, it displays an anonymous avatar and the `Anonymous` label. Anonymous thoughts still earn reputation points according to the usual rules and are handled normally when deleted. For details, see “[Post Anonymously](./anonymity).”
+
+## Content Syncing
+
+You can sync thoughts to Bluesky, Mastodon, and Telegram and Discord channels. After adding a sync account, you can enable or disable specific platforms individually. The “Sync this thought” option in the editor is selected by default. If you turn it off, the thought will not be synced, and you won’t be able to sync it later.
+
+Ф Social does not track which thoughts on the site correspond to content on third-party platforms. As a result, only content syncing is supported; syncing edits or deletions is not. For details, see “[Content Sync Accounts](/social/account/connection/overview).”
+
+## After Publishing
+
+After a thought is published successfully, it appears in the feeds of readers with the selected visibility level and on your profile. You can manage your own published content using the actions available in the client; available actions depend on what the client displays.

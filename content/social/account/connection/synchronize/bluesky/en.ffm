@@ -1,0 +1,22 @@
+# How to Connect a Bluesky Account
+
+> Currently, only the `bsky.app` instance is supported. Other instances are not supported yet.
+
+## 1. Create a Bluesky Account
+
+Visit https://bsky.app and click the “Create a new account” button, then follow the on-screen instructions to create your account.
+
+If you already have an account, start with the following steps:
+
+## 2. Add an App Password
+
+1. After signing in to your Bluesky account, open the [App Passwords page](https://bsky.app/settings/app-passwords).
+2. Click the “Add App Password” button and enter a descriptive name (you can enter `f-social`).
+3. Click “Next” to generate a password.
+4. **Copy the generated password** (you won't be able to view it again after closing the page).
+
+> Note: Do not select any additional permission options to ensure the password has limited permissions.
+
+## 3. Connect in Ф Social
+
+Visit [Synchronize Account Settings](https://www.fuyeor.com/option/account/connection/synchronize), select the Bluesky connection option, paste your username and the App Password you copied in the previous step, and save.

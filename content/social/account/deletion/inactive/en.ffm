@@ -1,0 +1,33 @@
+# Inactive Account Deletion
+
+To keep the account system clean, Ф Social automatically deletes accounts that have been inactive for a long time and have no content.
+
+## Deletion Rules
+
+Accounts that meet all of the following conditions are candidates for deletion:
+
+- The account's last active time was ≥ 2 years ago;
+- The account has never posted or generated any content, including but not limited to thoughts, comments, bookmarks, direct messages, friends, interactions, and other data.
+
+Each time you use your account, the system updates its last active time. Therefore, if you use your account before it is deleted (for example, by logging in or staying active), the account will be retained, and the time will be counted again from that point.
+
+Once an account meets the conditions above, it becomes a candidate for deletion and will be deleted during a subsequent cleanup. The cleanup schedule is determined by the system, and no separate notification will be sent.
+
+## Exempt Accounts
+
+The following account types are not automatically deleted:
+
+- Premium accounts
+- Enterprise accounts
+- Government accounts
+- Organization accounts
+
+## Deletion Scope and Results
+
+Automatic deletion removes all data associated with the account, including account details, settings, third-party account bindings, and external identity connection settings. After deletion:
+
+- The account cannot be recovered;
+- The username is released immediately and can be used to register again;
+- Content already synced to external platforms such as Bluesky, Telegram, and Mastodon is unaffected.
+
+Because this rule primarily applies to accounts that have been inactive for a long time and have no content, the system does not send a separate notification before deletion.

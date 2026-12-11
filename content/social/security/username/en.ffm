@@ -1,0 +1,51 @@
+# Change Your Username
+
+Your username is the unique identifier for your Ф account. It is used for `@` mentions and in the `@username` part of your profile URL. You can change your username at any time, subject to the applicable format and availability rules.
+
+Your username and display name are independent: usernames must be unique across the entire site, while multiple users can have the same display name. Changing your username does not affect your current display name.
+
+## Username Rules
+
+A new username must meet all of the following requirements:
+
+- **Global uniqueness**: Must be unique across the entire site and must not conflict with an existing account or the reserved list.
+- **Length limit**: Up to 20 characters. Regular accounts must have at least 4 characters; Government, Organization, and Enterprise accounts must have at least 1 character.
+- **Allowed characters**: Only English letters `a-z`, `A-Z`, periods `.`, hyphens `-`, and underscores `_` are allowed.
+- **Case sensitivity**: Usernames are not case-sensitive. For example, `Alice` and `alice` are considered the same username and cannot both exist.
+
+There is currently no frequency limit or cooldown period for changing your username. Some protected names are reserved and cannot be registered directly. Refer to the message on the page for the specific reason, or see [Reserved Usernames](./username/reserved).
+
+## How to Change Your Username
+
+Follow these steps to update your current username:
+
+1. Open the [username change page](https://www.fuyeor.com/option/security/username).
+2. Enter your desired new username.
+3. Complete the security verification or confirm the action as prompted on the page.
+4. Click Save. Your new username takes effect immediately.
+
+## Use a Domain Name as Your Username
+
+If you want to use your own domain name as your username, you must first verify domain ownership:
+
+1. Go to your domain provider's DNS management console.
+2. Add a TXT record in the DNS records for the corresponding domain.
+3. Enter and save the record value shown on the verification page.
+
+DNS records may take several minutes to propagate globally. After verification, you can delete the TXT verification record from your provider's console at any time.
+
+## What Changes When You Change Your Username
+
+After you save your new username, the system updates the related information. The following changes apply:
+
+- **Old username released**: Your old username is released immediately and cannot be reclaimed by undoing the change. Other users can register or use it at any time. If someone else claims it, the system cannot force its return.
+- **Links and mentions**: Your old profile link stops working immediately and does not automatically redirect to your new profile. Existing `@` mentions on the site automatically point to your new username.
+- **External connections**: This does not affect linked external identity connections or content synchronization accounts, and does not automatically change your display name on external platforms.
+- **Privacy and records**: The change does not notify your followers or friends. The system also does not publicly show how many times you have changed your username or your username history.
+
+## Backup Login Name and Permanent Link
+
+To prevent external links from breaking or login issues if you change your username (or your domain expires), the username settings page also provides the following permanent credentials:
+
+- **Backup login name (UUID)**: A permanent, unique ID assigned by the system to your Ф account. It can be used to log in and locate your account, and cannot be changed.
+- **Permanent profile link**: A fixed profile URL that includes the UUID above. No matter how you change your username in the future, visiting this link will always automatically redirect to your latest profile.
